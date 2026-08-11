@@ -5,6 +5,17 @@ Seen across twenty years, the pricing story is a pendulum, and it is
 worth stating plainly because every company in this history rode it in
 one direction or the other.
 
+Start with an observation \cref{tab:roster} makes plain: almost no
+company in this history ever actually priced \emph{per query}. The
+hyperscalers metered bytes scanned; the startups, almost to a company,
+invented an abstract compute-unit-hour --- Qubole's QCUH, Databricks'
+DBU, Ahana's ACC, Firebolt's FBU, Snowflake's credit, StarTree's SCU
+--- and sold that. ``Pennies per query'' was always the marketing
+arithmetic on top of a machine-time meter, and the only literal
+per-query price sheet in this entire history is MotherDuck's Pulse
+instance, which arrived in 2024~\autocite{motherduck-pricing2026}.
+The dynamics below explain why the literal version never took hold.
+
 \paragraph{Out: usage everywhere.} Usage-based pricing became the
 industry's default aspiration in the late 2010s. OpenView's surveys
 tracked adoption among SaaS companies from 34\% in 2020 to 45\% in
@@ -14,8 +25,23 @@ produced net dollar retention roughly ten points
 higher~\autocite{bvp-cloud2021}. Snowflake's S-1, with its 158\%
 retention, was the exhibit everyone cited~\autocite{snowflake-s1}.
 
-\paragraph{The catch: predictability.} The same meter that lets
-revenue expand lets bills surprise. The evidence is not anecdotal ---
+\paragraph{The catch: three failure dynamics.} A true pay-per-query
+service has to answer instantly from capacity the vendor keeps warm,
+so either the vendor eats the idle fleet or the customer eats
+cold-start latency --- Databricks pitched its serverless move
+precisely on rapid startup and paying ``only for work done instead of
+time spent acquiring and initializing
+instances''~\autocite{databricks-serverless-ga2024}, and MotherDuck's
+scale-to-zero engineering exists for the same
+reason~\autocite{motherduck-ga2024}. A flat per-unit rate is also
+adversely selected: heavy queries cost the vendor more than they
+bill, light queries overpay until the customer notices --- an
+asymmetry visible in Google charging one price per scanned byte
+whether the byte feeds a two-second lookup or an hour-long join, then
+raising that price 25\% while steering everyone else into committed
+Editions~\autocite{bigquery-editions2023}. And enterprise
+procurement, third, simply rejects variable micro-invoicing: the same
+meter that lets revenue expand lets bills surprise. The evidence is not anecdotal ---
 it is built into the products. AWS added per-query byte caps to Athena
 expressly for ``cost controls''~\autocite{athena-workgroups2019};
 Google marketed flat-rate BigQuery as ``an all-you-can-query plan''
@@ -40,9 +66,22 @@ meter out entirely~\autocite{treasure-nocompute2025}. \emph{Pennies
 per query is how these products are metered; it is no longer how they
 are bought.}
 
+\paragraph{Two exits from the meter.} Every startup in
+\cref{tab:roster} that began life near the meter ultimately left by
+one of two paths. The first is capacity billing: Firebolt ended up selling
+engine-hour credits on S/M/L/XL cluster sizes --- a structure that
+visibly mirrors Snowflake's warehouse tiers~\autocite{firebolt-billing,
+snowflake-credits}; ChaosSearch sells ingested volume plus flat
+tenant fees on prepaid annual contracts~\autocite{chaossearch-pricing};
+BigQuery itself built Editions~\autocite{bigquery-editions2023}.
+The second is absorption by an incumbent that already owns the
+enterprise relationship: Ahana into IBM, Varada into Starburst,
+Rockset into OpenAI, WarpStream into Confluent
+(\cref{sec:sqlwave,sec:renaissance}).
+
 \paragraph{Back: small data, real pennies.} The intellectual revival
 of the original idea came, fittingly, from BigQuery's own founding
-engineer. Jordan Tigani left to co-found MotherDuck in 2022 --- seed
+engineer. \href{https://www.linkedin.com/in/jordantigani}{Jordan Tigani} left to co-found MotherDuck in 2022 --- seed
 led by Redpoint, Series~A led by a16z, at a \$175M
 valuation~\autocite{motherduck-launch2022} --- on the thesis of his
 essay \emph{Big Data is Dead}: at BigQuery, ``90\% of queries

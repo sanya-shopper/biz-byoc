@@ -12,6 +12,49 @@ the top within each section.
 
 ## Decisions
 
+- 2026-08-11 (user feedback round 3): (a) Added Dremio — BYOC execution
+  plane in the customer's VPC per its docs; SAP agreed to acquire it
+  May 2026 (verified from Dremio's newsroom; customers Shell, TD Bank,
+  Michelin) — SAP's second acquisition in this history after Altiscale.
+  Founding year unverifiable without search budget, so Dremio appears
+  in the appendix with a dash and not in the lifelines chart.
+  (b) Added an appendix reference table (company | founded | pricing at
+  launch | pricing outcome | company outcome | notable customers),
+  replacing the in-text roster table; company names link to verified
+  LinkedIn company pages (15 verified; Altiscale/Cazena/Rockset/Varada/
+  WarpStream pages could not be verified). (c) Wove in the
+  user-supplied pricing dynamics (cold-start latency; heavy/light query
+  adverse selection; procurement rejecting micro-invoicing) and the
+  two-exits framing (capacity billing à la Firebolt's FBU S–XL engines,
+  or acquisition by an incumbent), each anchored to existing citations.
+  (d) Style pass toward business-press/academic register per user
+  instruction (removed "said the quiet part", "Silicon Valley legend",
+  "hit the wall", "exhibit A", "Door one/two", brains/muscle metaphor,
+  etc.). (e) MotherDuck was already covered in depth (sec. 8); user
+  query answered in chat.
+- 2026-08-11 (user feedback round 2): (a) Trimmed the Hadoop-wave
+  section ~35% and gave it an up-front payoff sentence. (b) Added
+  ChaosSearch (bring-your-own-storage; ingest-volume + flat tenant-fee
+  pricing, verified from its live pricing page) and Varada (acquired by
+  Starburst June 2022, verified from Starburst's blog). (c) Added the
+  explicit observation that almost no company ever literally priced per
+  query — all sold abstract compute-unit-hours (QCUH/DBU/ACC/FBU/
+  credits/SCU); only MotherDuck's Pulse (2024) is a true per-query
+  price sheet. (d) Added the user's three failure dynamics (cold-start
+  latency; heavy-query/light-query adverse selection; procurement
+  rejecting variable micro-invoicing) and the "two doors out"
+  (capacity billing, e.g. Firebolt's Snowflake-like S/M/L/XL engine
+  credits; or acquisition by an incumbent — IBM/Ahana,
+  Starburst/Varada, OpenAI/Rockset, Confluent/WarpStream). (e) Added
+  the pre-cloud per-node license lineage, sourced to Cloudera's S-1
+  ("term-based subscriptions... generally on a per node basis").
+  (f) Founder names now link to LinkedIn where the profile could be
+  verified (10 verified by fetching the public profile and matching
+  name+company: Thusoo, Ghodsi, Zaharia, Borgman, Moghe, Mih, Borkar,
+  Dageville, Farkash, Tigani). LinkedIn rate-limited further checks;
+  unverifiable profiles are deliberately left unlinked rather than
+  guessed. ChaosSearch founding year/founders and Varada founders/
+  funding could not be verified without search budget — omitted.
 - 2026-08-11 (user correction): The document no longer claims Google
   "introduced something genuinely new: analytics billed per query."
   Metered computing predates the cloud (1960s time-sharing bureaus

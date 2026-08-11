@@ -76,39 +76,11 @@
   \label{fig:lifelines}
 \end{figure}
 
-\begin{table}[t]
-  \centering\scriptsize
-  \begin{tabular}{@{}llllll@{}}
-    \toprule
-    Company & Founded & Raised & Deployment & Priced by & Outcome \\
-    \midrule
-    Treasure Data & 2011 & $\sim$\$301M & hosted multi-tenant & flat/mo, later usage & Arm $\sim$\$600M; spun out; CDP \\
-    Qubole & 2011 & $\sim$\$75M & \textbf{BYOC} & QCU-hour (14--24\textcent) & Idera 2020, reported $\sim$cost of capital \\
-    Altiscale & 2012 & \$42M & vendor data centers & \$2.5K/mo plans & SAP 2016, $\sim$\$125M \\
-    Snowplow & 2012 & $\sim$\$55M & \textbf{BYOC} (``private SaaS'') & subscription & independent; source-available 2024 \\
-    Snowflake & 2012 & IPO 2020 & hosted multi-tenant & credits/second & \$4.5B revenue FY2026 \\
-    Databricks & 2013 & $>$\$19B & \textbf{BYOC} $\to$ serverless & DBU (7--70\textcent) & private, \$188B valuation 2026 \\
-    Cazena & 2014 & $\sim$\$39M & single-tenant VPC & bundled subscription & Cloudera 2021, undisclosed \\
-    Imply & 2015 & \$215M & hosted + \textbf{BYOC} hybrid & consumption & independent, \$1.1B (2022) \\
-    Rockset & 2016 & $\sim$\$105M & hosted multi-tenant & compute/minute & OpenAI 2024; service shut down \\
-    Starburst & 2017 & \$414M & self-managed + cloud & credits & independent, \$100M+ ARR \\
-    Firebolt & $\sim$2019 & \$269M & hosted SaaS & engine node-hours & repeated layoffs; repositioning \\
-    StarTree & 2019 & $\sim$\$75M+ & SaaS + \textbf{BYOC} tier & capacity tiers & independent \\
-    Redpanda & 2019 & $\sim$\$265M & SaaS + \textbf{BYOC} & cluster + usage & independent, \$1B (2025) \\
-    Ahana & 2020 & $\sim$\$32M & \textbf{BYOC} & ACC-hour (25\textcent) & IBM 2023, undisclosed \\
-    ClickHouse Inc. & 2021 & $>$\$1B & SaaS + \textbf{BYOC} (2025) & compute/minute & independent, $\sim$\$15B (2026) \\
-    MotherDuck & 2022 & $\sim$\$100M & hosted (small-data) & per-second, per-query & independent, \$400M (2023) \\
-    WarpStream & 2023 & \$20M & \textbf{BYOC-native} & GiB written/stored & Confluent 2024, $\leq$\$220M \\
-    \bottomrule
-  \end{tabular}
-  \caption{The roster. ``Raised'' is lifetime venture funding (Snowflake
-  and Databricks listed by liquidity event / latest valuation instead);
-  valuations in the Outcome column are the last disclosed. Sources for
-  every cell appear in the corresponding sections.}
-  \label{tab:roster}
-\end{table}
 
-Five patterns run through this history.
+
+The full roster --- founding, launch pricing, pricing outcome,
+company outcome, and customers --- is tabulated in \cref{app:roster}
+(\cref{tab:roster}). Five patterns run through it.
 
 \paragraph{1. The BYOC margin paradox.} BYOC vendors never touch the
 infrastructure dollars --- the customer pays AWS directly --- so their
@@ -133,7 +105,8 @@ too small for anyone's enterprise sales motion.
 \paragraph{3. Four exits, one escape.} The acquirers form a taxonomy:
 private-equity rollups collecting fading assets (Idera/Qubole);
 strategics buying teams and technology, not businesses (SAP/Altiscale,
-IBM/Ahana, OpenAI/Rockset, Confluent/WarpStream); and incumbents
+IBM/Ahana, OpenAI/Rockset, Confluent/WarpStream --- and SAP again
+with Dremio in 2026); and incumbents
 buying their own cloud transition (Cloudera/Cazena). The only company
 in the cohort that produced a large outcome \emph{and} kept its
 identity was Treasure Data --- which escaped by turning infrastructure

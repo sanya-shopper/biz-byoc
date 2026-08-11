@@ -11,6 +11,20 @@ database requests since December 2007, charging each \texttt{SELECT},
 normalized to ``a circa 2007 1.7\,GHz Xeon
 processor''~\autocite{simpledb2007, simpledb-pricing}.
 
+The other pricing lineage --- the one the cloud disrupted --- was the
+\emph{license}. Before and alongside the cloud, data-platform vendors
+sold software for customers to run themselves, priced by the size of
+the installation: Cloudera's S-1 describes ``term-based subscriptions
+of our platform generally on a per node basis, whether deployed
+on-premises or in the cloud''~\autocite{cloudera-s1}, and the
+appliance vendors (Teradata, Netezza) sold the hardware outright.
+Under a license the customer controlled everything --- where the
+software ran, when it upgraded, what happened to the data --- and the
+vendor's revenue was decoupled from usage. BYOC is best understood as
+a hybrid descendant of this model: the customer keeps the license
+era's control and data custody, while the vendor keeps SaaS-style
+operations and a usage meter.
+
 What \emph{was} new was the meter Google chose when it turned its
 internal Dremel system --- an interactive SQL engine over web-scale
 datasets, described in a 2010 VLDB paper~\autocite{dremel2010,

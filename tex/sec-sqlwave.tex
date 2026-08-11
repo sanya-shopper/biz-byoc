@@ -11,7 +11,7 @@ banks. Its fates ranged from a \$15B valuation to a forced shutdown.
 \subsection{The Presto heirs: Starburst and Ahana}
 
 Starburst (2017, Boston) commercializes Trino, the renamed open-source
-PrestoSQL. Founder Justin Borgman had co-founded Hadapt, sold it to
+PrestoSQL. Founder \href{https://www.linkedin.com/in/justinborgman}{Justin Borgman} had co-founded Hadapt, sold it to
 Teradata in 2014, and bootstrapped Starburst out of Teradata's Presto
 business --- taking no venture money until 2019, when Presto's three
 creators at Facebook (Martin Traverso, Dain Sundstrom, David Phillips)
@@ -26,7 +26,13 @@ February 2022~\autocite{starburst-seriesd2022}, and crossed \$100M
 ARR in 2025 with customers including Comcast, Citigroup, and four of
 the five largest global banks~\autocite{starburst-arr2026} --- alive
 and independent, though worth noting that its 2022 valuation implied
-a much faster trajectory.
+a much faster trajectory. Starburst also absorbed one of the wave's
+smaller players: Varada, an Israeli Trino-acceleration startup whose
+patented indexing sped lake queries ``without the need to move or
+model your data.'' Rather than scale a standalone engine on
+micro-metered billing, Varada sold to Starburst in June 2022, its
+technology folded into the enterprise product with claims of 7x
+faster queries at 40\% lower cloud cost~\autocite{varada-starburst2022}.
 
 Ahana (2020, San Mateo) was the purest BYOC play of the wave: managed
 PrestoDB where the control plane lived in Ahana's AWS account and the
@@ -36,14 +42,15 @@ the data is,'' as its architecture post put
 it~\autocite{ahana-invpc}. Pricing was pay-as-you-go at \$0.25 per
 ``Ahana Cloud Credit'' hour via AWS Marketplace; a reviewer's worked
 example put a ten-node weekday cluster at about \$256 a month in Ahana
-fees, cloud bill separate~\autocite{ahana-review} --- Qubole
-economics, a decade on. Led by CEO Steven Mih and co-founder Dipti
-Borkar, it raised about \$32M (seed led by GV, Series~A led by Third
+fees, with the cloud bill separate~\autocite{ahana-review} --- an
+echo of Qubole's economics a decade earlier. Led by CEO \href{https://www.linkedin.com/in/stevenmih}{Steven
+Mih} and co-founder
+\href{https://www.linkedin.com/in/diptiborkar}{Dipti Borkar}, it raised about \$32M (seed led by GV, Series~A led by Third
 Point Ventures)~\autocite{ahana-seed2020, ahana-seriesa2021} and was
 acquired by IBM in April 2023 for undisclosed terms, largely for its
 Presto committers and the open-source position~\autocite{ahana-ibm2023}.
 
-\subsection{Rockset: the stranding lesson}
+\subsection{Rockset: an acquisition that stranded its customers}
 
 Rockset (2016) sat at the opposite pole: a fully hosted, multi-tenant
 real-time analytics database built by Facebook's ex-data-infrastructure
@@ -55,23 +62,43 @@ In June 2024 OpenAI acquired it for its retrieval and vector-search
 technology~\autocite{rockset-openai2024} --- and shut the service
 down, giving month-to-month customers until September 30, 2024 to
 migrate~\autocite{rockset-stranded2024}. For the BYOC argument this
-became exhibit A: a vendor-hosted service can be turned off; software
-running in your own account cannot.
+became the clearest illustration of a structural risk: a vendor-hosted
+service can be turned off; software running in the customer's own
+account cannot.
+
+\subsection{ChaosSearch: bring your own storage}
+
+ChaosSearch occupies a spectrum point all its own: bring your own
+\emph{storage}. Its search-and-SQL analytics service indexes log data
+so that ``all data [is] stored in customers' cloud storage'' ---
+the index lives in the customer's own S3 --- while query compute runs
+in a dedicated vendor-managed VPC~\autocite{chaossearch-platform}.
+Backed by Stage 1 Ventures, .406 Ventures, Glasswing, and Stripes, it
+is also a clean specimen of this history's pricing lesson: nothing in
+its price sheet is per query. It sells by ingested volume ---
+15--30\textcent{} per GB plus a flat \$3{,}000 per tenant-region per
+month, on one-year prepaid contracts --- positioned against Splunk and
+Datadog bills rather than against anyone's query
+meter~\autocite{chaossearch-pricing}.
 
 \subsection{Firebolt, Imply, StarTree: three bets, three trajectories}
 
 \textbf{Firebolt} (Tel Aviv, founded $\sim$2019 by Sisense founders
-Eldad Farkash, Saar Bitner, and Ariel Yaroshevich) sold a
+\href{https://www.linkedin.com/in/eldadfarkash}{Eldad Farkash}, Saar Bitner, and Ariel Yaroshevich) sold a
 vendor-hosted cloud warehouse promising sub-second queries, priced by
 engine node-hours from \$1.84 to \$22.40~\autocite{firebolt-tc2020,
 firebolt-billing}. It raised \$269M at a \$1.4B valuation in barely
 two years --- Series~C led by Alkeon in January 2022, the day it hired
 BigQuery veteran Mosha Pasumansky as
-CTO~\autocite{firebolt-seriesc2022} --- then hit the wall: layoffs
-months after the unicorn round~\autocite{firebolt-layoffs2022}, more
+CTO~\autocite{firebolt-seriesc2022} --- then retrenched: layoffs came
+within months of the unicorn round~\autocite{firebolt-layoffs2022}, again
 in 2023 and again in February 2026, with both founders out of
 management and the valuation frozen at its 2022
-mark~\autocite{firebolt-layoffs2026}. Its 2025 answer to
+mark~\autocite{firebolt-layoffs2026}. Its flagship customers are
+analytics-heavy product companies such as AppsFlyer --- which chose it
+after a proof of concept against BigQuery, Snowflake, Vertica, Dremio,
+and SQream --- and SimilarWeb~\autocite{firebolt-appsflyer}. Its 2025
+answer to
 run-it-yourself demand was telling: not managed BYOC but Firebolt
 Core, a free self-hosted engine~\autocite{firebolt-core2025}.
 
@@ -98,7 +125,23 @@ account, sold at the \$3{,}999/month Premium
 level~\autocite{startree-byoc, startree-pricing} --- a bridge to the
 renaissance of \cref{sec:renaissance}.
 
-\subsection{ClickHouse: the late giant}
+\subsection{Dremio: a decade of BYOC, ending at SAP}
+
+Dremio, co-founded by
+\href{https://www.linkedin.com/in/tshiran}{Tomer Shiran} --- a
+prominent figure in the Apache Arrow, Iceberg, and Polaris
+communities --- built a data-lakehouse query platform whose cloud
+service is a textbook instance of the BYOC split: Dremio hosts the
+control plane, while ``the execution plane resides in your VPC or
+VNet,'' with compute engines deployed as EC2 instances inside the
+customer's own account~\autocite{dremio-arch}. In May 2026 SAP
+agreed to acquire Dremio for undisclosed terms, citing customers
+including Shell, TD Bank, and Michelin, with the deal expected to
+close in the third quarter of 2026~\autocite{dremio-sap2026} ---
+SAP's second purchase of a company in this history, a decade after
+Altiscale (\cref{sec:hadoop}).
+
+\subsection{ClickHouse: the late entrant}
 
 ClickHouse began in 2009 as one engineer's project inside Yandex ---
 Alexey Milovidov's column store behind Yandex.Metrica --- was
@@ -108,7 +151,7 @@ and Milovidov as CTO~\autocite{clickhouse-spinout2021}. A \$250M
 Series~B at \$2B followed within five
 weeks~\autocite{clickhouse-seriesb2021}. Its cloud service is
 usage-priced (compute metered per minute, storage per compressed
-terabyte), its customer list is the AI build-out itself --- Anthropic,
+terabyte), its customer list draws heavily on the AI industry --- Anthropic,
 Tesla, Sony, Lyft, Meta~\autocite{clickhouse-seriesc2025,
 clickhouse-ipo2026} --- and its trajectory bent sharply upward with
 it: a \$350M Series~C at \$6.35B led by Khosla in May

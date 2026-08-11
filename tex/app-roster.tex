@@ -1,0 +1,93 @@
+\section{Appendix: company reference table}\label{app:roster}
+
+\Cref{tab:roster} summarizes, for each company treated in this
+document, its founding year, the pricing model it launched with, how
+that pricing model ultimately evolved, the company's ultimate outcome,
+and notable named customers. Every cell is drawn from the cited
+sections; a dash marks information that could not be verified from
+primary or reputable secondary sources. Consistent with
+\cref{sec:pricing}, no company in the table launched with a literal
+per-query price: the closest approximations are the hyperscalers'
+per-byte-scanned metering and MotherDuck's later per-query Pulse
+instance.
+
+\begin{table}[p]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}p{1.8cm}p{0.95cm}p{2.75cm}p{2.9cm}p{3.1cm}p{2.6cm}@{}}
+    \toprule
+    Company & Founded & Pricing at launch & Pricing outcome & Company
+    outcome & Notable customers \\
+    \midrule
+    \href{https://www.linkedin.com/company/treasure-data-inc-}{Treasure Data} & 2011 & flat \$1{,}500/mo SaaS & consumption added,
+    then removed: flat ``No Compute'' pricing (2025) & Arm
+    $\sim$\$600M (2018); spun out 2021; independent CDP vendor & AB
+    InBev, Subaru, Yum!\ Brands \\
+    \href{https://www.linkedin.com/company/qubole}{Qubole} & 2011 & \$0.14--0.24 per QCU-hour, per-second metering &
+    commit contracts with discounts; never per query & acquired by
+    Idera 2020, reported near cost of capital & Pinterest, Lyft,
+    Expedia, Zillow \\
+    Altiscale & 2012 & \$2{,}500/mo plans with overage & unchanged
+    through exit & acquired by SAP 2016, $\sim$\$125M; later retired &
+    Datalogix, OpenTable \\
+    \href{https://www.linkedin.com/company/snowplow}{Snowplow} & 2012 & open source + managed subscription &
+    subscription; core relicensed source-available 2024 & independent
+    & Strava, HelloFresh, Burberry \\
+    \href{https://www.linkedin.com/company/snowflake-computing}{Snowflake} & 2012 & credits per second (60\,s minimum) & 97\%+ of
+    revenue via multi-year capacity contracts & IPO 2020; \$4.5B
+    product revenue FY2026 & --- \\
+    \href{https://www.linkedin.com/company/databricks}{Databricks} & 2013 & cents per DBU, per-second & DBU meter retained
+    inside multi-year commitments; serverless shift & private; \$188B
+    valuation round (2026) & Shell, HSBC, Comcast, AT\&T \\
+    Cazena & 2014 & bundled subscription (unpublished) & --- & acquired
+    by Cloudera 2021 & --- \\
+    \href{https://www.linkedin.com/company/imply}{Imply} & 2015 & consumption (Polaris); hybrid BYOC & consumption
+    plus annual savings plans & independent; \$1.1B valuation (2022) &
+    Reddit, Salesforce \\
+    Rockset & 2016 & compute per minute, consumption & unchanged
+    through exit & acquired by OpenAI 2024; service shut down &
+    JetBlue, Whatnot \\
+    \href{https://www.linkedin.com/company/starburstdata}{Starburst} & 2017 & per-hour via AWS Marketplace (Galaxy) & credits
+    and enterprise contracts & independent; \$100M+ ARR (2025) &
+    Comcast, Citigroup \\
+    \href{https://www.linkedin.com/company/dremio}{Dremio} & --- &
+    consumption (Dremio Cloud); engines in customer VPC & consumption
+    and enterprise contracts & SAP agreed to acquire, May 2026 (close
+    expected Q3) & Shell, TD Bank, Michelin \\
+    Varada & --- & not published & --- & acquired by Starburst 2022;
+    technology integrated & --- \\
+    \href{https://www.linkedin.com/company/firebolt}{Firebolt} & $\sim$2019 & engine node-hours (FBU) & FBU credits on
+    S--XL engine sizes, mirroring Snowflake's warehouse tiers &
+    private; repeated layoffs; repositioned toward AI & AppsFlyer,
+    SimilarWeb \\
+    \href{https://www.linkedin.com/company/startreedata}{StarTree} & 2019 & capacity tiers on compute units
+    (\$999--\$3{,}999/mo) & tiers retained; BYOC at Premium &
+    independent & Stripe, DoorDash, Citi \\
+    \href{https://www.linkedin.com/company/redpanda-data}{Redpanda} & 2019 & cluster plus usage tiers & tiers retained,
+    including BYOC & independent; \$1B valuation (2025) & Cisco,
+    Akamai, NYSE \\
+    \href{https://www.linkedin.com/company/ahana-io}{Ahana} & 2020 & \$0.25 per ACC-hour, pay-as-you-go & acquired
+    before any pivot & acquired by IBM 2023 & --- \\
+    \href{https://www.linkedin.com/company/clickhouseinc}{ClickHouse Inc.} & 2021 & compute per minute plus storage &
+    pay-as-you-go plus commitments; BYOC added 2025 & independent;
+    $\sim$\$15B valuation (2026) & Anthropic, Tesla, Sony,
+    SolarWinds \\
+    \href{https://www.linkedin.com/company/motherduck}{MotherDuck} & 2022 & \$25/mo plan, per-second compute & instance
+    tiers including a literal per-query instance (Pulse) &
+    independent; \$400M valuation (2023) & --- \\
+    WarpStream & 2023 & per GiB written/stored plus cluster time &
+    model retained by acquirer & acquired by Confluent 2024,
+    $\leq$\$220M; product continues & --- \\
+    \href{https://www.linkedin.com/company/chaossearch}{ChaosSearch} & --- & per ingested GB plus flat tenant fee & flat
+    prepaid annual contracts & independent & --- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Company reference table: founding year, launch pricing,
+  pricing outcome, company outcome, and notable customers. Dashes mark
+  facts not verifiable from the sources gathered for this document;
+  sources for every populated cell appear in the corresponding
+  sections. Company names link to the company's LinkedIn page where
+  one could be verified.}
+  \label{tab:roster}
+\end{table}
