@@ -1,0 +1,89 @@
+"""Build- and citation-integrity tests for byoc.pdf (protocol A1, B4).
+
+These are slow (they run latexmk) and are skipped automatically when the
+LaTeX toolchain is absent.
+"""
+
+import os
+import re
+import shutil
+import subprocess
+import unittest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+PDF = os.path.join(ROOT, "byoc.pdf")
+LOG = os.path.join(ROOT, "byoc.log")
+BIB = os.path.join(ROOT, "byoc.bib")
+
+HAVE_LATEX = shutil.which("latexmk") and shutil.which("biber") \
+    and shutil.which("pdftotext")
+
+
+def build():
+    subprocess.run(
+        ["latexmk", "-pdf", "-interaction=nonstopmode", "byoc.tex"],
+        cwd=ROOT, check=True, capture_output=True)
+
+
+@unittest.skipUnless(HAVE_LATEX, "LaTeX toolchain not available")
+class TestDocumentBuild(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        build()
+        cls.log = open(LOG, errors="ignore").read()
+        cls.text = subprocess.run(
+            ["pdftotext", PDF, "-"], cwd=ROOT, capture_output=True,
+            text=True).stdout
+
+    def test_pdf_exists_and_named_after_repo(self):
+        # protocol A5: the main pdf is named after the repo, not main.pdf
+        self.assertTrue(os.path.exists(PDF))
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "main.pdf")))
+
+    def test_no_undefined_references(self):
+        self.assertNotIn("There were undefined references", self.log)
+        self.assertNotIn("undefined on input line", self.log)
+
+    def test_no_missing_citations(self):
+        self.assertNotRegex(self.log, r"Citation '[^']+' on page")
+
+    def test_no_double_question_marks_in_output(self):
+        # unresolved \ref/\cite render as ?? in the text (protocol A1)
+        self.assertNotIn("??", self.text)
+
+    def test_no_never_cited_bib_entries(self):
+        self.assertNotRegex(self.log, r"but no citation")
+
+    def test_bibliography_rendered(self):
+        self.assertIn("References", self.text)
+
+    def test_backrefs_present(self):
+        # protocol B3: entries link back to where they are cited
+        self.assertRegex(self.text, r"(?i)cited on pages?")
+
+    def test_local_copy_provenance_recorded(self):
+        # protocol B2: local copies noted with a path; absences stated
+        self.assertIn("Local copy: refs/", self.text)
+
+    def test_local_copies_exist_on_disk(self):
+        # every "Local copy: refs/<file>" claim in the bib must be real
+        bib = open(BIB).read()
+        for path in re.findall(r"Local copy: (refs/[\w.\-]+)", bib):
+            self.assertTrue(
+                os.path.exists(os.path.join(ROOT, path)),
+                "%s claimed in byoc.bib but missing on disk" % path)
+
+    def test_every_cited_key_exists_in_bib(self):
+        keys = set(re.findall(r"@\w+\{([^,]+),", open(BIB).read()))
+        tex = open(os.path.join(ROOT, "byoc.tex")).read()
+        cited = set()
+        for group in re.findall(r"\\(?:auto|text|paren|foot)?cite\w*(?:\[[^\]]*\])*\{([^}]+)\}", tex):
+            cited.update(k.strip() for k in group.split(","))
+        self.assertTrue(cited, "no citations found in byoc.tex")
+        self.assertLessEqual(cited, keys,
+                             "cited keys missing from byoc.bib: %s"
+                             % sorted(cited - keys))
+
+
+if __name__ == "__main__":
+    unittest.main()
