@@ -1,2 +1,119 @@
-\section{The SQL-engine wave}\label{sec:sqlwave}
-STUB pending research.
+\section{The SQL-engine wave, 2015--2022}\label{sec:sqlwave}
+
+The second startup generation commercialized the open-source engines
+that had grown up inside big-tech data teams --- Presto (Facebook),
+Druid (Metamarkets), Pinot (LinkedIn), ClickHouse (Yandex), RocksDB
+(Facebook) --- and spread itself across the whole deployment spectrum
+of \cref{fig:spectrum}. Its customers were the engineering teams of
+companies with user-facing analytics: advertisers, marketplaces,
+banks. Its fates ranged from a \$15B valuation to a forced shutdown.
+
+\subsection{The Presto heirs: Starburst and Ahana}
+
+Starburst (2017, Boston) commercializes Trino, the renamed open-source
+PrestoSQL. Founder Justin Borgman had co-founded Hadapt, sold it to
+Teradata in 2014, and bootstrapped Starburst out of Teradata's Presto
+business --- taking no venture money until 2019, when Presto's three
+creators at Facebook (Martin Traverso, Dain Sundstrom, David Phillips)
+joined~\autocite{starburst-madrona}. Its Enterprise product is
+self-managed in the customer's environment; its Galaxy cloud service
+launched in 2021 as managed Trino clusters ``within your own Amazon
+VPC,'' priced per hour through the AWS
+Marketplace~\autocite{starburst-galaxy2021} --- BYOC by another name
+--- before evolving toward credit-based SaaS. Starburst raised
+\$414M, culminating in a \$250M Series~D at \$3.35B led by Alkeon in
+February 2022~\autocite{starburst-seriesd2022}, and crossed \$100M
+ARR in 2025 with customers including Comcast, Citigroup, and four of
+the five largest global banks~\autocite{starburst-arr2026} --- alive
+and independent, though worth noting that its 2022 valuation implied
+a much faster trajectory.
+
+Ahana (2020, San Mateo) was the purest BYOC play of the wave: managed
+PrestoDB where the control plane lived in Ahana's AWS account and the
+Presto clusters ran on Kubernetes \emph{in the customer's} account,
+connected by cross-account IAM roles --- ``bringing compute to where
+the data is,'' as its architecture post put
+it~\autocite{ahana-invpc}. Pricing was pay-as-you-go at \$0.25 per
+``Ahana Cloud Credit'' hour via AWS Marketplace; a reviewer's worked
+example put a ten-node weekday cluster at about \$256 a month in Ahana
+fees, cloud bill separate~\autocite{ahana-review} --- Qubole
+economics, a decade on. Led by CEO Steven Mih and co-founder Dipti
+Borkar, it raised about \$32M (seed led by GV, Series~A led by Third
+Point Ventures)~\autocite{ahana-seed2020, ahana-seriesa2021} and was
+acquired by IBM in April 2023 for undisclosed terms, largely for its
+Presto committers and the open-source position~\autocite{ahana-ibm2023}.
+
+\subsection{Rockset: the stranding lesson}
+
+Rockset (2016) sat at the opposite pole: a fully hosted, multi-tenant
+real-time analytics database built by Facebook's ex-data-infrastructure
+chief Venkat Venkataramani and the RocksDB team, backed by Sequoia and
+Greylock from a \$21.5M stealth exit in 2018~\autocite{rockset-tc2018}
+through roughly \$105M in total funding~\autocite{rockset-2023round}.
+Customers included JetBlue and the live-shopping marketplace Whatnot.
+In June 2024 OpenAI acquired it for its retrieval and vector-search
+technology~\autocite{rockset-openai2024} --- and shut the service
+down, giving month-to-month customers until September 30, 2024 to
+migrate~\autocite{rockset-stranded2024}. For the BYOC argument this
+became exhibit A: a vendor-hosted service can be turned off; software
+running in your own account cannot.
+
+\subsection{Firebolt, Imply, StarTree: three bets, three trajectories}
+
+\textbf{Firebolt} (Tel Aviv, founded $\sim$2019 by Sisense founders
+Eldad Farkash, Saar Bitner, and Ariel Yaroshevich) sold a
+vendor-hosted cloud warehouse promising sub-second queries, priced by
+engine node-hours from \$1.84 to \$22.40~\autocite{firebolt-tc2020,
+firebolt-billing}. It raised \$269M at a \$1.4B valuation in barely
+two years --- Series~C led by Alkeon in January 2022, the day it hired
+BigQuery veteran Mosha Pasumansky as
+CTO~\autocite{firebolt-seriesc2022} --- then hit the wall: layoffs
+months after the unicorn round~\autocite{firebolt-layoffs2022}, more
+in 2023 and again in February 2026, with both founders out of
+management and the valuation frozen at its 2022
+mark~\autocite{firebolt-layoffs2026}. Its 2025 answer to
+run-it-yourself demand was telling: not managed BYOC but Firebolt
+Core, a free self-hosted engine~\autocite{firebolt-core2025}.
+
+\textbf{Imply} (2015) is three of the four Apache Druid creators ---
+Fangjin Yang, Gian Merlino, Vadim Ogievetsky --- selling real-time
+analytics to the ad-tech and observability world (Reddit runs its
+advertiser reporting on it~\autocite{imply-reddit}). It raised \$215M,
+reaching a \$1.1B valuation in a Thoma Bravo-led Series~D in May
+2022~\autocite{imply-seriesd2022}, and covers both poles: Polaris,
+a hosted consumption-priced service~\autocite{imply-polaris2022}, and
+``Imply Hybrid'' --- the classic BYOC split, control plane in Imply's
+VPC, Druid clusters in the customer's AWS
+account~\autocite{imply-hybrid}.
+
+\textbf{StarTree} (2019) is the Apache Pinot creators from LinkedIn
+--- Kishore Gopalakrishna and Xiang Fu --- funded by Bain Capital
+Ventures, GGV, and CRV (\$24M Series~A, 2021; \$47M Series~B,
+2022)~\autocite{startree-seriesa2021, startree-seriesb2022}, with a
+strategic investment from Citi, which runs its markets trade and risk
+monitoring on Pinot~\autocite{startree-citi2024}. Customers include
+Stripe and DoorDash. StarTree is notable here for making BYOC a
+first-class named product tier --- data plane in the customer's
+account, sold at the \$3{,}999/month Premium
+level~\autocite{startree-byoc, startree-pricing} --- a bridge to the
+renaissance of \cref{sec:renaissance}.
+
+\subsection{ClickHouse: the late giant}
+
+ClickHouse began in 2009 as one engineer's project inside Yandex ---
+Alexey Milovidov's column store behind Yandex.Metrica --- was
+open-sourced in 2016, and spun out as a US company in September 2021
+with a \$50M Series~A led by Index and Benchmark, Aaron Katz as CEO
+and Milovidov as CTO~\autocite{clickhouse-spinout2021}. A \$250M
+Series~B at \$2B followed within five
+weeks~\autocite{clickhouse-seriesb2021}. Its cloud service is
+usage-priced (compute metered per minute, storage per compressed
+terabyte), its customer list is the AI build-out itself --- Anthropic,
+Tesla, Sony, Lyft, Meta~\autocite{clickhouse-seriesc2025,
+clickhouse-ipo2026} --- and its trajectory bent sharply upward with
+it: a \$350M Series~C at \$6.35B led by Khosla in May
+2025~\autocite{clickhouse-seriesc2025}, a \$400M Series~D at roughly
+\$15B in January 2026, and \$250M annualized revenue tripling year
+over year~\autocite{clickhouse-ipo2026}. Its deployment story belongs
+to the next section: in February 2025 it became the largest analytics
+vendor to ship a named BYOC product~\autocite{clickhouse-byoc2025}.

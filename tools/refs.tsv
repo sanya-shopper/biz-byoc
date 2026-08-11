@@ -59,3 +59,54 @@ a16z-predictability2024	https://a16z.com/customers-want-predictability-in-usage-
 a16z-cloudparadox2021	https://a16z.com/the-cost-of-cloud-a-trillion-dollar-paradox/	Casado and Wang: The Cost of Cloud, a Trillion Dollar Paradox (2021)
 bvp-cloud2021	https://www.bvp.com/atlas/state-of-the-cloud-2021	Bessemer: State of the Cloud 2021
 finops-org	https://www.finops.org/introduction/what-is-finops/	FinOps Foundation: what is FinOps
+firebolt-tc2020	https://techcrunch.com/2020/12/09/firebolt-raises-37m-to-take-on-snowflake-amazon-and-google-with-a-new-approach-to-data-warehousing/	TechCrunch: Firebolt raises $37M (2020)
+firebolt-seriesc2022	https://techcrunch.com/2022/01/26/firebolt-a-data-warehouse-startup-raises-100m-at-a-1-4b-valuation-for-faster-cheaper-analytics-on-large-data-sets/	TechCrunch: Firebolt $100M at $1.4B (2022)
+firebolt-layoffs2022	https://www.calcalistech.com/ctechnews/article/symoqnigj	Calcalist: Firebolt cutbacks (2022)
+firebolt-layoffs2026	https://www.calcalistech.com/ctechnews/article/r1cj0csuwl	Calcalist: Firebolt cuts dozens despite $100M cash (2026)
+firebolt-billing	https://docs.firebolt.io/managed-service/billing	Firebolt docs: managed service billing
+firebolt-core2025	https://www.firebolt.io/blog/introducing-firebolt-core	Firebolt blog: introducing Firebolt Core (2025)
+imply-polaris2022	https://imply.io/in-the-news/imply-announces-polaris-a-cloud-database-service-for-modern-analytics-applications-plus-major-expansion-for-apache-druid/	Imply: announcing Polaris (2022)
+imply-hybrid	https://docs.imply.io/latest/hybrid-dr/	Imply docs: Hybrid architecture
+imply-seriesd2022	https://www.thomabravo.com/press-releases/imply-announces-100m-investment-led-by-thoma-bravo-to-drive-the-market-shift-to-modern-analytics-applications	Thoma Bravo: Imply $100M Series D (2022)
+imply-reddit	https://imply.io/customer/reddit/	Imply customer story: Reddit
+startree-seriesa2021	https://www.globenewswire.com/news-release/2021/05/05/2223322/0/en/StarTree-Secures-24-Million-Funding-to-Commercialize-Blazing-Fast-Analytics-Platform-Used-by-LinkedIn-and-Uber.html	GlobeNewswire: StarTree $24M Series A (2021)
+startree-seriesb2022	https://www.globenewswire.com/news-release/2022/08/29/2505968/0/en/StarTree-Lands-47-Million-in-Series-B-Funding-to-Accelerate-Adoption-of-Real-Time-User-Facing-Analytics.html	GlobeNewswire: StarTree $47M Series B (2022)
+startree-citi2024	https://www.globenewswire.com/en/news-release/2024/03/07/2842291/0/en/StarTree-Secures-Strategic-Investment-from-Citi-to-Extend-Leadership-in-Real-Time-Data-Analytics.html	GlobeNewswire: StarTree Citi strategic investment (2024)
+startree-byoc	https://startree.ai/resources/startree-cloud-deployment-models-public-saas-vs-byoc/	StarTree: deployment models, public SaaS vs BYOC
+startree-pricing	https://startree.ai/pricing/	StarTree: pricing
+starburst-madrona	https://www.madrona.com/starburst-ceo-justin-borgman-entrepreneurship-cloud-partnerships-enabling-intelligent-applications/	Madrona: interview with Starburst CEO Justin Borgman
+starburst-galaxy2021	https://www.starburst.io/press-releases/starburst-announces-the-general-availability-of-galaxy-a-cloud-based-managed-service-that-offers-fast-easy-trino-deployment-on-aws/	Starburst: Galaxy general availability (2021)
+starburst-seriesd2022	https://www.prnewswire.com/news-releases/starburst-raises-250-million-to-lead-the-market-shift-to-faster-analytics-on-decentralized-data-301478722.html	PR Newswire: Starburst $250M Series D (2022)
+starburst-arr2026	https://www.starburst.io/press-releases/starburst-crosses-100m-arr-as-enterprises-move-from-bi-to-ai/	Starburst: crosses $100M ARR (2026)
+ahana-invpc	https://ahana.io/blog/building-managed-services-architecting-ahana-cloud-for-presto-with-the-in-vpc-deployment-model/	Ahana blog: in-VPC deployment model
+ahana-seed2020	https://www.globenewswire.com/news-release/2020/06/02/2042090/0/en/Ahana-Raises-2-25-Million-Seed-Funding-Led-by-GV-and-Joins-Linux-Foundation-s-Presto-Foundation.html	GlobeNewswire: Ahana seed led by GV (2020)
+ahana-seriesa2021	https://www.hpcwire.com/bigdatawire/this-just-in/presto-company-ahana-raises-20m-series-a-led-by-third-point-ventures/	HPCwire: Ahana $20M Series A (2021)
+ahana-review	https://www.infoworld.com/article/2264426/ahana-cloud-for-presto-review-fast-sql-queries-against-data-lakes.html	InfoWorld: Ahana Cloud for Presto review
+ahana-ibm2023	https://www.infoworld.com/article/2338335/ibm-acquires-saas-based-prestodb-provider-ahana.html	InfoWorld: IBM acquires Ahana (2023)
+rockset-tc2018	https://techcrunch.com/2018/11/01/rockset-launches-out-of-stealth-with-21-5-m-investment/	TechCrunch: Rockset out of stealth (2018)
+rockset-2023round	https://www.globenewswire.com/news-release/2023/08/29/2733479/0/en/Rockset-Raises-44-Million-in-Funding-to-Power-Search-Analytics-and-AI-Applications.html	GlobeNewswire: Rockset $44M round (2023)
+rockset-openai2024	https://openai.com/index/openai-acquires-rockset/	OpenAI: OpenAI acquires Rockset (2024)
+rockset-stranded2024	https://thenewstack.io/rockset-users-stranded-by-openai-acquisition-now-what/	The New Stack: Rockset users stranded (2024)
+clickhouse-spinout2021	https://www.businesswire.com/news/home/20210920005219/en/ClickHouse-Inc.-Announces-Incorporation-Along-With-50M-In-Series-A-Funding	Business Wire: ClickHouse incorporation and Series A (2021)
+clickhouse-seriesb2021	https://www.businesswire.com/news/home/20211028005287/en/ClickHouse-Raises-$250M-Series-B-To-Scale-Groundbreaking-OLAP-Database-Management-System-Globally	Business Wire: ClickHouse $250M Series B (2021)
+clickhouse-seriesc2025	https://clickhouse.com/blog/clickhouse-raises-350-million-series-c-to-power-analytics-for-ai-era	ClickHouse: $350M Series C (2025)
+clickhouse-ipo2026	https://techcrunch.com/2026/05/27/clickhouse-triples-annualized-revenue-to-250m-charting-a-path-toward-an-ipo/	TechCrunch: ClickHouse triples revenue to $250M (2026)
+clickhouse-byoc2025	https://clickhouse.com/blog/announcing-general-availability-of-clickhouse-bring-your-own-cloud-on-aws	ClickHouse: BYOC GA on AWS (2025)
+warpstream-kafkadead2023	https://www.warpstream.com/blog/kafka-is-dead-long-live-kafka	WarpStream: Kafka is dead, long live Kafka (2023)
+warpstream-byoc-secure	https://www.warpstream.com/blog/secure-by-default-how-warpstreams-byoc-deployment-model-secures-the-most-sensitive-workloads	WarpStream: secure by default BYOC (2024)
+warpstream-tc2024	https://techcrunch.com/2024/03/14/warpstream-is-building-a-cheaper-cloud-native-streaming-service/	TechCrunch: WarpStream $20M (2024)
+warpstream-confluent2024	https://www.confluent.io/press-release/confluent-acquires-warpstream-to-advance-next-gen-byoc-data-streaming/	Confluent: acquires WarpStream (2024)
+warpstream-dead2024	https://www.warpstream.com/blog/warpstream-is-dead-long-live-warpstream	WarpStream: WarpStream is dead, long live WarpStream (2024)
+redpanda-seriesb2022	https://www.prnewswire.com/in/news-releases/redpanda-announces-50m-series-b-funding-from-gv-lightspeed-venture-partners-and-haystack-vc-828975702.html	PR Newswire: Redpanda $50M Series B (2022)
+redpanda-seriesc2023	https://www.redpanda.com/press/redpanda-raises-100m-in-series-c-funding	Redpanda: $100M Series C (2023)
+redpanda-seriesd2025	https://www.redpanda.com/press/redpanda-raises-100m-launches-enterprise-agentic-ai-platform	Redpanda: $100M Series D at $1B (2025)
+redpanda-sovereignty2023	https://www.redpanda.com/blog/data-sovereignty-fully-managed-cloud-byoc	Redpanda: a middle path for data sovereignty (2023)
+snowplow-founding	https://snowplow.io/blog/how-and-why-snowplow-was-founded	Snowplow: how and why Snowplow was founded
+snowplow-pmc	https://docs.snowplow.io/docs/get-started/snowplow-bdp/private-managed-cloud/	Snowplow docs: Private Managed Cloud
+snowplow-seriesb2022	https://www.businesswire.com/news/home/20220630005033/en/Snowplow-the-Worlds-Leader-in-Data-Creation-for-AI-and-BI-Closes-%2440M-in-Series-B-Funding	Business Wire: Snowplow $40M Series B (2022)
+snowplow-slula2024	https://snowplow.io/blog/introducing-snowplow-limited-use-license	Snowplow: introducing the Limited Use License (2024)
+vanlightly2023	https://jack-vanlightly.com/blog/2023/9/25/on-the-future-of-cloud-services-and-byoc	Jack Vanlightly: on the future of cloud services and BYOC (2023)
+vanlightly2024	https://jack-vanlightly.com/blog/2024/9/11/byoc-not-the-future-of-cloud-services-but-a-pillar-of-an-everywhere-platform	Jack Vanlightly: BYOC as a pillar (2024)
+quinn-crossaz	https://www.lastweekinaws.com/blog/aws-cross-az-data-transfer-costs-more-than-aws-says/	Corey Quinn: AWS cross-AZ data transfer costs (2021)
+confluent-freight2024	https://www.confluent.io/blog/freight-clusters-are-generally-available/	Confluent: Freight clusters generally available
+warpstream-price-sec	https://www.sec.gov/Archives/edgar/data/1699838/000095017025022369/Financial_Report.xlsx	Confluent 10-K exhibits: WarpStream purchase consideration

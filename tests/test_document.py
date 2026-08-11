@@ -73,16 +73,28 @@ class TestDocumentBuild(unittest.TestCase):
                 os.path.exists(os.path.join(ROOT, path)),
                 "%s claimed in byoc.bib but missing on disk" % path)
 
-    def test_every_cited_key_exists_in_bib(self):
+    @staticmethod
+    def all_tex():
+        import glob
+        chunks = [open(os.path.join(ROOT, "byoc.tex")).read()]
+        for f in sorted(glob.glob(os.path.join(ROOT, "tex", "*.tex"))):
+            chunks.append(open(f).read())
+        return "\n".join(chunks)
+
+    def test_every_cited_key_exists_in_bib_and_vice_versa(self):
         keys = set(re.findall(r"@\w+\{([^,]+),", open(BIB).read()))
-        tex = open(os.path.join(ROOT, "byoc.tex")).read()
         cited = set()
-        for group in re.findall(r"\\(?:auto|text|paren|foot)?cite\w*(?:\[[^\]]*\])*\{([^}]+)\}", tex):
+        for group in re.findall(
+                r"\\(?:auto|text|paren|foot)?cite\w*(?:\[[^\]]*\])*\{([^}]+)\}",
+                self.all_tex()):
             cited.update(k.strip() for k in group.split(","))
-        self.assertTrue(cited, "no citations found in byoc.tex")
+        self.assertTrue(cited, "no citations found in the tex sources")
         self.assertLessEqual(cited, keys,
                              "cited keys missing from byoc.bib: %s"
                              % sorted(cited - keys))
+        self.assertLessEqual(keys, cited,
+                             "bib entries never cited: %s"
+                             % sorted(keys - cited))
 
 
 if __name__ == "__main__":

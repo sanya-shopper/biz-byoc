@@ -1,2 +1,94 @@
-\section{The BYOC renaissance}\label{sec:renaissance}
-STUB pending research.
+\section{The BYOC renaissance, 2023--2026}\label{sec:renaissance}
+
+Just as Databricks was moving its compute out of customer accounts
+(\cref{sec:databricks}), a new cohort moved theirs in. Two forces
+drove the reversal, and both are quantifiable.
+
+The first is cloud-billing arithmetic. AWS charges \$0.01 per gigabyte
+\emph{each way} for traffic between availability zones (the isolated
+data centers within a region)~\autocite{quinn-crossaz}. For
+replication-heavy systems like Apache Kafka, WarpStream's launch essay
+computed that 70--90\% of at-scale cost is this inter-zone bandwidth
+--- a 140\,MiB/s workload costs about \$641 a day in networking fees
+on self-run Kafka, versus under \$15 a day if durability is offloaded
+to object storage, which AWS does not charge zone fees
+for~\autocite{warpstream-kafkadead2023}. The second force is data
+sovereignty: over a hundred countries now have data-residency laws,
+and regulated buyers increasingly refuse to ship raw data into a
+vendor's cloud at all~\autocite{redpanda-sovereignty2023} --- a
+refusal the AI era sharpened.
+
+\subsection{WarpStream: BYOC-native}
+
+WarpStream (2023) was founded by Richard Artoul and Ryan Worl,
+ex-Datadog engineers who had built Datadog's S3-based storage engine.
+Their product was Kafka-compatible streaming rebuilt for the cloud
+bill: stateless agents running \emph{in the customer's account},
+writing directly to the customer's S3, with only metadata flowing to
+WarpStream's control plane --- ``no raw data ever leaves your
+environment''~\autocite{warpstream-byoc-secure}. They named the
+category ``BYOC-native.'' The company raised \$20M from Greylock and
+Amplify Partners~\autocite{warpstream-tc2024} and was acquired just
+eighteen months after launch by Confluent --- the Kafka company ---
+explicitly ``to advance next-gen BYOC data
+streaming''~\autocite{warpstream-confluent2024}. The price was
+undisclosed; Confluent's SEC filings show \$135.1M of purchase
+consideration plus up to \$84.1M in employee holdbacks, the basis of
+the \$220M figure sometimes quoted~\autocite{warpstream-price-sec}.
+Unlike Rockset's customers, WarpStream's kept running: the product
+became Confluent's BYOC line~\autocite{warpstream-dead2024}, and
+Confluent even absorbed the economics into its own ``Freight''
+clusters, writing directly to object storage for up to 90\% cost
+reduction~\autocite{confluent-freight2024}.
+
+\subsection{Redpanda, ClickHouse BYOC, and the proto-BYOC of Snowplow}
+
+Redpanda, Alexander Gallego's C++ reimplementation of Kafka, made
+BYOC a pillar of its cloud from early on and its marketing pillar
+throughout: ``total data sovereignty and data
+residency''~\autocite{redpanda-sovereignty2023}. It raised a GV-led
+\$50M Series~B (2022)~\autocite{redpanda-seriesb2022}, a
+Lightspeed-led \$100M Series~C (2023)~\autocite{redpanda-seriesc2023},
+and a GV-led \$100M Series~D at a \$1B valuation in April
+2025~\autocite{redpanda-seriesd2025}, with customers including Cisco,
+Akamai, Vodafone, and the New York Stock Exchange.
+
+ClickHouse's BYOC service reached general availability on AWS in
+February 2025: data plane --- storage, compute, backups --- entirely
+in the customer's account, with ClickHouse's control plane reaching in
+only to orchestrate. The launch cited sovereignty, existing cloud
+commitments, and reduced data-transfer cost; SolarWinds, the launch
+customer, credited it with ``significantly optimized'' infrastructure
+costs~\autocite{clickhouse-byoc2025}.
+
+The renaissance also has a forerunner that predates the name by a
+decade. Snowplow, founded in London in 2012 by Alex Dean and Yali
+Sassoon out of frustration with black-box web
+analytics~\autocite{snowplow-founding}, always deployed its
+open-source event pipeline \emph{inside the customer's own cloud
+account}, with Snowplow operating it remotely --- ``private SaaS'' in
+its own vocabulary~\autocite{snowplow-pmc}. It raised about \$55M
+(Series~B led by NEA, 2022; customers including Strava, HelloFresh,
+and Burberry)~\autocite{snowplow-seriesb2022}, and in January 2024
+moved its core off Apache~2.0 to a source-available license to stop
+free-riding on the managed business~\autocite{snowplow-slula2024} ---
+BYOC's open-source variant discovering the same monetization problem
+as everyone else.
+
+\subsection{The argument}
+
+The renaissance did not go unanswered. The canonical rebuttal is Jack
+Vanlightly's 2023 essay, written from Confluent: BYOC's security story
+is oversimplified, its single-tenant fleets forfeit multi-tenant
+economics, its three-way shared responsibility muddies incidents ---
+``BYOC is not a long-term business model and once in it, it ends up
+being a trap which is hard to escape
+from''~\autocite{vanlightly2023}. A year later --- after his employer
+bought WarpStream --- Vanlightly published a careful partial
+reversal: classic stateful single-tenant BYOC still fails
+operationally, but the WarpStream shape (stateless, leaderless agents
+over shared object storage) makes BYOC viable as one pillar of an
+``everywhere platform''~\autocite{vanlightly2024}. That is roughly
+where the industry landed as of mid-2026: BYOC not as \emph{the}
+future, but as a permanent, architecture-dependent segment --- and
+one the incumbents now sell themselves.
