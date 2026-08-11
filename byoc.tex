@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+
+% ---- packages (house style shared with sibling learning repos) -------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.misc}
+\usepackage[backend=biber, style=numeric, sorting=nyt, backref=true,
+            maxbibnames=6]{biblatex}
+\addbibresource{byoc.bib}
+% render "cited on page(s) N" backlinks (protocol B3)
+\DefineBibliographyStrings{english}{%
+  backrefpage  = {cited on page},
+  backrefpages = {cited on pages},
+}
+\usepackage[colorlinks=true, linkcolor=linknavy,
+            citecolor=citegreen, urlcolor=linknavy]{hyperref}
+\usepackage{cleveref}
+
+% ---- palette ---------------------------------------------------------
+\definecolor{linknavy}{HTML}{1A4E8A}
+\definecolor{citegreen}{HTML}{1F7A3D}
+\definecolor{wavehadoop}{HTML}{1A6FB0}  % first (Hadoop-era) wave
+\definecolor{wavesql}{HTML}{6C3483}     % real-time / SQL-engine wave
+\definecolor{waverenew}{HTML}{1F7A3D}   % BYOC renaissance wave
+\definecolor{wavemega}{HTML}{B9770E}    % the two megacaps used as poles
+\definecolor{edgegray}{HTML}{7F8C9A}
+\definecolor{panelbg}{HTML}{F2F4F7}
+\definecolor{exitred}{HTML}{C0392B}
+
+% ---- visual grammar --------------------------------------------------
+% In every diagram: a ROUNDED RECTANGLE is a company or product; its
+% border color encodes the wave it belongs to (blue = Hadoop era,
+% purple = SQL-engine wave, green = BYOC renaissance, amber = megacap
+% poles). A SOLID arrow is a flow of money or data at run time; a
+% DASHED arrow is a corporate event (acquisition, spin-out); a DOTTED
+% line is a control-plane/API relationship. Shaded panels group
+% components that live inside one party's cloud account.
+\tikzset{
+  co/.style     = {rounded rectangle, draw=#1, line width=1pt, fill=white,
+                   font=\small\sffamily, inner sep=5pt, minimum height=18pt},
+  comp/.style   = {rectangle, rounded corners=2pt, draw=#1, line width=0.9pt,
+                   fill=white, font=\small\sffamily, inner sep=5pt,
+                   align=center},
+  panel/.style  = {rectangle, rounded corners=4pt, fill=panelbg,
+                   draw=edgegray, line width=0.6pt, inner sep=10pt},
+  runflow/.style= {-{Stealth[length=2.6mm]}, draw=#1, line width=1pt},
+  corpev/.style = {-{Stealth[length=2.6mm]}, draw=exitred, line width=1pt,
+                   densely dashed},
+  ctrl/.style   = {-{Stealth[length=2.2mm]}, draw=edgegray,
+                   line width=0.8pt, densely dotted},
+  flabel/.style = {font=\scriptsize\sffamily, text=black!70, align=center},
+}
+
+\title{\bfseries Pennies per Query\\[6pt]
+       \large A short factual history of the bring-your-own-cloud
+       analytics startups, 2011--2026}
+\author{Built in the \texttt{byoc} repository}
+\date{August 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Between 2011 and today, a generation of analytics startups
+sold a distinctive combination: software that ran in the customer's
+own cloud account (``bring your own cloud,'' BYOC) and pricing metered
+in units small enough to be counted in pennies. This document traces
+that history factually --- the companies, founders, funders, prices,
+and customers; the acquisitions, fire sales, and rare escapes; and the
+two pendulums (deployment and pricing) that swung against the model
+and then partly back. Terms are defined before use, every load-bearing
+fact is cited, and the bibliography records a local archival copy of
+each source where one could be retrieved.
+\end{abstract}
+
+\tableofcontents
+
+\input{tex/sec-intro}
+\input{tex/sec-pennies}
+\input{tex/sec-hadoop}
+\input{tex/sec-databricks}
+\input{tex/sec-snowflake}
+\input{tex/sec-sqlwave}
+\input{tex/sec-renaissance}
+\input{tex/sec-pricing}
+\input{tex/sec-patterns}
+
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

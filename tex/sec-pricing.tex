@@ -1,0 +1,62 @@
+\section{The pricing pendulum: pennies, credits, commitments --- and
+pennies again}\label{sec:pricing}
+
+Seen across twenty years, the pricing story is a pendulum, and it is
+worth stating plainly because every company in this history rode it in
+one direction or the other.
+
+\paragraph{Out: usage everywhere.} Usage-based pricing became the
+industry's default aspiration in the late 2010s. OpenView's surveys
+tracked adoption among SaaS companies from 34\% in 2020 to 45\% in
+2021~\autocite{openview-ubp2021}, and Bessemer's State of the Cloud
+held up Twilio, Datadog, and Snowflake as proof that usage models
+produced net dollar retention roughly ten points
+higher~\autocite{bvp-cloud2021}. Snowflake's S-1, with its 158\%
+retention, was the exhibit everyone cited~\autocite{snowflake-s1}.
+
+\paragraph{The catch: predictability.} The same meter that lets
+revenue expand lets bills surprise. The evidence is not anecdotal ---
+it is built into the products. AWS added per-query byte caps to Athena
+expressly for ``cost controls''~\autocite{athena-workgroups2019};
+Google marketed flat-rate BigQuery as ``an all-you-can-query plan''
+for buyers who wanted predictability~\autocite{bigquery-choosing2020},
+then in 2023 pushed committed Editions and raised the on-demand rate
+25\%~\autocite{bigquery-editions2023}. An entire discipline --- FinOps,
+founded 2019 --- exists to manage ``the variable cost of cloud
+services''~\autocite{finops-org}. Martin Casado and Sarah Wang
+observed that enterprises commit only to baseline load and routinely
+blow through forecasts by 2x~\autocite{a16z-cloudparadox2021}; a16z's
+pricing guidance boiled it down to a rule of thumb --- machines
+tolerate metering, humans ``don't like to be
+nickel-and-dimed''~\autocite{a16z-ubp2023} --- and by 2024 was
+advising startups to sell commitments with forecasting rather than
+overages~\autocite{a16z-predictability2024}. By 2023 the survey line
+had bent: usage-pricing adoption fell back to 41\% and the market
+shifted to hybrids~\autocite{ubp-cooled2023}. The winners' financials
+show where this lands: Snowflake books 97\%+ of revenue through
+multi-year capacity contracts~\autocite{snowflake-10k2024}, and even
+Treasure Data ended up marketing ``No Compute'' pricing to strip the
+meter out entirely~\autocite{treasure-nocompute2025}. \emph{Pennies
+per query is how these products are metered; it is no longer how they
+are bought.}
+
+\paragraph{Back: small data, real pennies.} The intellectual revival
+of the original idea came, fittingly, from BigQuery's own founding
+engineer. Jordan Tigani left to co-found MotherDuck in 2022 --- seed
+led by Redpoint, Series~A led by a16z, at a \$175M
+valuation~\autocite{motherduck-launch2022} --- on the thesis of his
+essay \emph{Big Data is Dead}: at BigQuery, ``90\% of queries
+processed less than 100\,MB,'' and the median heavy customer stored
+well under 100\,GB~\autocite{bigdataisdead2023}. If workloads are
+that small, a single machine running DuckDB can serve most of them,
+and honest pricing returns to actual pennies. MotherDuck raised a
+\$52.5M Series~B at \$400M in 2023~\autocite{motherduck-seriesb2023},
+went GA in June 2024 with per-second billing and scale-to-zero
+~\autocite{motherduck-ga2024}, and today sells ``duckling'' compute
+instances from \$0.60/hour --- including a Pulse instance billed
+\emph{per query}, with a minimum of one CU-second
+~\autocite{motherduck-pricing2026}. Twelve years after BigQuery's GA,
+per-query pricing is back --- at three cents per benchmark run rather
+than five dollars per terabyte, and from a startup betting that the
+hyperscalers' own pricing history left the small end of the market
+uncovered.

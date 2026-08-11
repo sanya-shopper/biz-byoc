@@ -1,0 +1,112 @@
+\section{Introduction}\label{sec:intro}
+
+``Bring your own cloud'' (BYOC) names a way of selling data
+infrastructure: the vendor operates the brains of the service --- the
+\emph{control plane}: the console, scheduler, and metadata --- while
+the muscle --- the \emph{data plane} (or compute plane): the clusters that
+actually scan data --- runs inside the \emph{customer's} account with a
+cloud provider (AWS, Azure, or Google Cloud), next to the customer's
+own data (\cref{fig:byoc-arch}). The customer pays the cloud provider
+for machines and the vendor a usage fee for software, historically
+metered in units so small that the industry shorthand became
+\emph{pennies per query}.
+
+This document is a short factual history of the startups that sold
+analytics this way over roughly the last fifteen years: who founded
+and funded them, what they charged, who bought from them, what became
+of them, and why both the deployment model and the pricing model kept
+mutating. It is organized as five acts: the origin of per-query
+pricing inside Google (\cref{sec:pennies}); the Hadoop-era wave of
+2011--2016 (\cref{sec:hadoop}); the two giants that defined the poles,
+Databricks and Snowflake
+(\cref{sec:databricks,sec:snowflake}); the SQL-engine wave of
+2015--2022 (\cref{sec:sqlwave}); and the BYOC renaissance of
+2023 onward (\cref{sec:renaissance}), with the pricing story gathered
+in \cref{sec:pricing} and the recurring patterns in
+\cref{sec:patterns}.
+
+A few recurring terms, defined once: \emph{SaaS} (software as a
+service) --- software the vendor hosts and operates; \emph{VPC}
+(virtual private cloud) --- an isolated private network inside a cloud
+account; \emph{ARR} (annual recurring revenue); \emph{NRR} (net
+revenue retention) --- this year's revenue from last year's customers,
+as a percentage, the metric that made usage pricing famous;
+\emph{IPO} (initial public offering). Facts below carry citations;
+where the only source is a single unconfirmed report, the text says
+so.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[node distance=6mm]
+    % vendor panel
+    \node[panel, minimum width=5.1cm, minimum height=3.4cm] (vp) at (0,0) {};
+    \node[flabel, anchor=north] at ($(vp.north)+(0,-2pt)$)
+      {\textbf{vendor's cloud account}};
+    \node[comp=edgegray, below=7mm of vp.north] (console) {console \& API};
+    \node[comp=edgegray, below=3mm of console] (sched)
+      {scheduler, metadata,\\ billing meter};
+    % customer panel
+    \node[panel, minimum width=5.6cm, minimum height=3.4cm, right=1.9cm of vp] (cp) {};
+    \node[flabel, anchor=north] at ($(cp.north)+(0,-2pt)$)
+      {\textbf{customer's cloud account}};
+    \node[comp=wavehadoop, below=7mm of cp.north] (cluster)
+      {compute clusters\\ (the ``data plane'')};
+    \node[comp=wavehadoop, below=3mm of cluster] (s3)
+      {object storage\\ (the customer's data)};
+    % flows
+    \draw[ctrl] (sched.east) -- node[flabel, above, pos=0.5]
+      {provision,\\ scale, stop} (sched.east -| cp.west);
+    \draw[runflow=wavehadoop] (s3) -- node[flabel, right] {scan} (cluster);
+    % money flows below
+    \node[comp=edgegray, below=4mm of vp.south] (vbill)
+      {software fee: \$/query, \$/unit-hour};
+    \node[comp=edgegray, below=4mm of cp.south] (cbill)
+      {separate cloud bill: \$/instance-hour};
+    \draw[runflow=wavemega] (vbill.north) -- (vbill.north |- vp.south);
+    \draw[runflow=wavemega] (cbill.north) -- (cbill.north |- cp.south);
+  \end{tikzpicture}
+  \caption{The BYOC split. Dotted arrows are control-plane commands;
+  the solid blue arrow is data flow at query time; the solid amber
+  arrows are the two separate bills the customer pays. The vendor
+  never touches the data --- and never captures the infrastructure
+  margin either.}
+  \label{fig:byoc-arch}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    % the axis
+    \draw[{Stealth[length=3mm]}-{Stealth[length=3mm]}, edgegray,
+          line width=1pt] (0,0) -- (14.6,0);
+    \node[flabel, anchor=north west] at (0,-0.15) {vendor runs everything};
+    \node[flabel, anchor=north east] at (14.6,-0.15) {customer runs everything};
+    % positions
+    \node[flabel] (p1) at (1.6,-1.05) {vendor's own\\ data centers};
+    \node[flabel] (p2) at (4.6,-1.05) {vendor cloud,\\ multi-tenant};
+    \node[flabel] (p3) at (7.6,-1.05) {vendor cloud,\\ single-tenant VPC};
+    \node[flabel] (p4) at (10.7,-1.05) {\textbf{customer cloud}\\ \textbf{account (BYOC)}};
+    \node[flabel] (p5) at (13.6,-1.05) {customer\\ on-premises};
+    \foreach \x in {1.6,4.6,7.6,10.7,13.6}
+      \draw[edgegray, line width=0.8pt] (\x,-0.08) -- (\x,0.08);
+    % companies above, color = wave; two rows so nothing overlaps
+    \node[co=wavehadoop, font=\scriptsize\sffamily] at (1.6,0.55) {Altiscale};
+    \node[co=wavehadoop, font=\scriptsize\sffamily] at (4.7,0.55) {Treasure Data};
+    \node[co=wavemega, font=\scriptsize\sffamily] at (3.6,1.35) {Snowflake};
+    \node[co=waverenew, font=\scriptsize\sffamily] at (5.9,1.35) {MotherDuck};
+    \node[co=wavehadoop, font=\scriptsize\sffamily] at (7.6,0.55) {Cazena};
+    \node[co=wavehadoop, font=\scriptsize\sffamily] at (9.5,0.55) {Qubole};
+    \node[co=wavesql, font=\scriptsize\sffamily] at (9.0,1.35) {Ahana};
+    \node[co=waverenew, font=\scriptsize\sffamily] at (11.0,1.35) {WarpStream};
+    \node[co=wavemega, font=\scriptsize\sffamily] at (12.0,0.55) {Databricks (classic)};
+    \node[co=wavesql, font=\scriptsize\sffamily] at (13.9,1.35) {Cloudera};
+  \end{tikzpicture}
+  \caption{The deployment spectrum. Box borders encode the wave each
+  company belongs to (blue = Hadoop era, purple = SQL-engine wave,
+  green = renaissance, amber = the two megacap poles). Every company
+  in this history picked a point on this line, and most of the
+  strategic drama consisted of moving along it: Databricks began at
+  BYOC and moved left toward serverless; the 2023 renaissance moved
+  right.}
+  \label{fig:spectrum}
+\end{figure}

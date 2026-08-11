@@ -1,0 +1,81 @@
+\section{Where pennies per query came from}\label{sec:pennies}
+
+The pennies-per-query idea has a precise origin: Google's internal
+Dremel system, described in a 2010 VLDB paper as an interactive SQL
+engine over web-scale datasets~\autocite{dremel2010, dremel2020}.
+Google exposed Dremel commercially as BigQuery, and at general
+availability in May 2012 introduced something genuinely new in the
+market: analytics billed \emph{per query}, metered by bytes scanned ---
+\$0.035 per GB with the first 100\,GB each month
+free~\autocite{bigquery-ga2012}. In March 2014 Google cut that price by
+85\%, to half a cent per gigabyte --- the canonical \$5 per terabyte
+--- making a query over a few gigabytes literally a matter of
+pennies~\autocite{bigquery-2014cut}. Google's pricing argument was that
+bytes processed are ``a predictable, easy to understand price proxy,''
+and that customers should pay for jobs run rather than for deployed
+resources~\autocite{bigquery-tereshko2016}.
+
+Amazon validated the model in November 2016 with Athena, a serverless
+SQL service over data in S3, priced at exactly BigQuery's \$5/TB
+scanned~\autocite{athena-pr2016, athena-barr2016, athena-price2016}.
+The launch language on both sides is the purest statement of the
+per-query promise --- ``you pay only for the queries that you run''
+(AWS)~\autocite{athena-barr2016}; ``we only pay per query'' (an Athena
+launch customer)~\autocite{athena-pr2016}.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=0.86\textwidth, height=5.4cm,
+        xlabel={}, ylabel={on-demand \$ per TB scanned},
+        xmin=2011.6, xmax=2026.9, ymin=0, ymax=40,
+        xtick={2012, 2014, 2016, 2019, 2023, 2026},
+        xticklabel style={/pgf/number format/1000 sep=},
+        ytick={0, 5, 35},
+        yticklabels={0, 5, 35},
+        grid=major, grid style={edgegray!30},
+        every axis plot/.append style={line width=1.2pt},
+        clip=false,
+      ]
+      % BigQuery on-demand price steps
+      \addplot[wavemega, const plot] coordinates
+        {(2012.35, 35) (2014.23, 5) (2023.5, 6.25) (2026.6, 6.25)};
+      \node[flabel, anchor=west] at (axis cs:2012.75, 31.5)
+        {BigQuery GA, May 2012: \$35/TB};
+      \node[flabel, anchor=south west] at (axis cs:2014.35, 8.6)
+        {March 2014: \$5/TB (an 85\% cut)};
+      \node[flabel, anchor=south east] at (axis cs:2026.3, 8.0)
+        {July 2023: \$6.25/TB};
+      % Athena entry
+      \addplot[wavesql, const plot] coordinates
+        {(2016.9, 5) (2026.6, 5)};
+      \node[flabel, anchor=north west, text=wavesql] at (axis cs:2017.0, 4.0)
+        {Athena launches at \$5/TB};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Per-query list price of the two hyperscaler services that
+  defined the model: Google BigQuery (amber) and Amazon Athena
+  (purple), in dollars per terabyte
+  scanned~\autocite{bigquery-ga2012, bigquery-2014cut,
+  athena-price2016, bigquery-editions2023}. The story of
+  \cref{sec:pricing} is visible here in miniature: the on-demand price
+  fell fast, then quietly rose again as both vendors steered buyers
+  toward committed capacity.}
+  \label{fig:priceline}
+\end{figure}
+
+Two things about this price point mattered for every startup in this
+history. First, it was set by companies that own their infrastructure
+at cost --- \$5/TB was a price, not a cost floor discovered by a
+market. Any startup selling scan-priced queries had to beat or match a
+number chosen by Google. Second, the model's own customers turned out
+to need protection from it: AWS added Athena ``workgroups'' in 2019
+specifically so administrators could cap scanned bytes and
+auto-cancel runaway queries~\autocite{athena-workgroups2019}, and
+Google built daily byte quotas and an entire committed-capacity tier
+for buyers who wanted an ``all-you-can-query
+plan''~\autocite{bigquery-choosing2020}. In 2023 BigQuery restructured
+around committed ``Editions'' and raised the on-demand price 25\% to
+\$6.25/TB~\autocite{bigquery-editions2023} --- the pendulum of
+\cref{sec:pricing} swinging back, at the very company that started it.

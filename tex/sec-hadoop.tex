@@ -1,0 +1,125 @@
+\section{The first wave: Hadoop for rent, 2011--2016}\label{sec:hadoop}
+
+The first generation of cloud-analytics startups grew directly out of the
+Hadoop world (\cref{sec:intro} defines the terms). Their founders had
+run some of the largest data platforms in existence and bet that
+ordinary enterprises would pay a specialist rather than operate Hadoop
+themselves. The four companies below span the whole deployment spectrum
+of \cref{fig:spectrum} --- which turned out to matter as much as their
+products did.
+
+\subsection{Qubole: the strict BYOC pioneer}\label{sec:qubole}
+
+Qubole was founded in 2011 by Ashish Thusoo and Joydeep Sen Sarma, who
+had led Facebook's data-infrastructure team and co-created Apache Hive,
+the SQL layer over Hadoop~\autocite{qubole-cnbc2015}. Its Qubole Data
+Service was the cleanest early example of the BYOC architecture of
+\cref{fig:byoc-arch}: a hosted control plane that provisioned and
+auto-scaled Hive, Spark, and Presto clusters \emph{inside the customer's
+own AWS, Azure, or GCP account}, against data in the customer's own
+object storage~\autocite{qubole-gcp-arch}.
+
+Pricing was the pennies-per-unit model in its purest startup form.
+Usage was metered per second in \emph{Qubole Compute Unit Hours}
+(QCUH), one QCUH being the work of one \texttt{m1.xlarge} AWS instance
+for an hour~\autocite{qubole-pricing}; late-period list prices ran
+\$0.14--\$0.24 per QCUH. The customer paid the cloud bill separately
+--- Qubole's fee was only the thin software layer on top.
+
+The company raised roughly \$75M: a \$7M Series~A from CRV and
+Lightspeed, a \$13M Series~B led by Norwest, a \$30M Series~C led by
+IVP in January 2016~\autocite{qubole-seriesc2016}, and a \$25M
+strategic round led by Singtel Innov8 and Harmony Partners in November
+2017, by which point it claimed to process nearly an exabyte a
+month~\autocite{qubole-strategic2017}. Its customer list was a roll
+call of data-heavy consumer companies: Pinterest, BloomReach, TubeMogul
+and Fanatics were named at the Series~C~\autocite{qubole-seriesc2016};
+Lyft, Under Armour, Autodesk and Samsung at the 2017
+round~\autocite{qubole-strategic2017}; Expedia and Zillow appeared in
+its own case studies.
+
+The ending was quiet. In October 2020 Qubole was acquired by Idera, a
+private-equity-owned database-tools rollup, for undisclosed
+terms~\autocite{qubole-idera2020}. A single-outlet report put the price
+near \$75M --- about the capital raised, i.e.\ a wipeout for common
+stock --- citing the loss of a top customer, executive attrition, and a
+failed final fundraise~\autocite{qubole-techee2020}; those details
+remain unconfirmed. What is not in dispute is the squeeze: below,
+near-cost native services (EMR, Athena, Dataproc, BigQuery); above,
+Databricks selling a better-funded Spark platform into the same
+accounts (\cref{sec:databricks}).
+
+\subsection{Altiscale: the anti-cloud contrast}\label{sec:altiscale}
+
+Altiscale, founded in 2012 by former Yahoo CTO Raymie Stata, took the
+opposite infrastructure bet: Hadoop-as-a-service on its \emph{own}
+purpose-built hardware in colocation facilities, sold explicitly as a
+better-run alternative to Amazon EMR~\autocite{altiscale-tc2014,
+altiscale-nw2014}. Pricing was a cell-phone-style subscription ---
+\$2{,}500 a month for 10\,TB of storage and 10{,}000 task-hours, with
+overages~\autocite{altiscale-nw2014}. It raised \$42M from Sequoia,
+General Catalyst, Accel, Jerry Yang's AME Cloud and Northgate, and
+served customers such as Datalogix and
+OpenTable~\autocite{altiscale-tc2014}. SAP acquired it in August 2016
+for a reported \$125M-plus~\autocite{altiscale-vb2016} --- in
+hindsight a well-timed exit, two years before the Hadoop market's
+public collapse (\cref{sec:hadoop-fall}). The service was rebranded
+SAP Cloud Platform Big Data Services and is today listed as
+``Legacy''.
+
+\subsection{Cazena: private SaaS in a dedicated VPC}\label{sec:cazena}
+
+Cazena (2014, Waltham MA) was the Netezza appliance team reconstituted
+for the cloud: founder Prat Moghe had been Netezza's strategy chief,
+and Netezza's founder and CEO sat on the board~\autocite{cazena-tc2014}.
+Its ``Instant Cloud Data Lake'' occupied the middle of the deployment
+spectrum: a fully managed, single-tenant data lake deployed by
+Terraform into a \emph{dedicated private VPC} operated by Cazena ---
+``private SaaS'' rather than strict BYOC~\autocite{cazena-aws-arch}.
+It raised about \$39M (a16z, North Bridge, Formation~8, Underscore VC)
+but never published unit pricing or named customers. Cloudera acquired
+it in June 2021, terms undisclosed, as tooling to make Cloudera's own
+public-cloud offering feel like SaaS~\autocite{cazena-cloudera2021} ---
+announced the same day KKR and CD\&R took Cloudera private for \$5.3B.
+
+\subsection{Treasure Data: the one that pivoted out}\label{sec:treasure}
+
+Treasure Data (2011) is the cohort's survivor, and it survived by
+leaving the arena. Founded by Hironobu Yoshikawa, Kazuki Ohta, and
+Sadayuki Furuhashi (creator of Fluentd and MessagePack), it launched in
+2012 as a fully hosted, multi-tenant cloud data warehouse fed by
+Fluentd agents, with angels including Jerry Yang and Ruby's creator
+Yukihiro Matsumoto~\autocite{treasure-tc2012}. Pricing was flat SaaS
+--- \$1{,}500 a month, \$1{,}200 on an annual commitment --- pitched as
+ten times cheaper than a Teradata deployment~\autocite{treasure-tc2012}.
+
+Around 2016 it repackaged itself as a \emph{customer data platform}
+(CDP) --- analytics infrastructure hidden inside a marketing
+application --- and that pivot produced the cohort's only large
+outcome: acquisition by Arm in August 2018 for a reported
+\$600M~\autocite{treasure-arm2018, treasure-sdx2018} as part of Arm's
+IoT strategy. When SoftBank restructured Arm for the attempted Nvidia
+sale, Treasure Data was carved out, regained independence in
+2021~\autocite{treasure-cdpi2021}, and raised \$234M led by SoftBank at
+a near-unicorn valuation~\autocite{treasure-softbank2021}. Its
+customers today are brands, not engineering teams: AB InBev, Subaru,
+Stellantis, Yum!\ Brands. In a late echo of this history's pricing
+theme, it introduced ``No Compute'' pricing in 2025 explicitly to rid
+buyers of unpredictable consumption charges~\autocite{treasure-nocompute2025}.
+
+\subsection{Why the wave broke}\label{sec:hadoop-fall}
+
+The wave's fate tracked Hadoop's. In October 2018 Cloudera and
+Hortonworks --- the two flagship Hadoop vendors --- announced an
+all-stock ``merger of equals'' valued at \$5.2B that was worth barely
+\$3B by closing, after both stocks had fallen about thirty
+percent~\autocite{hadoop-cnbc2018}. Contemporary analysis was blunt
+about the causes: S3-style object storage undercut HDFS, Kubernetes
+outflanked YARN, streaming outgrew batch MapReduce, and Gartner dropped
+Hadoop distributions from its hype cycle
+altogether~\autocite{hadoop-vb2018, hadoop-era-end}. For the startups
+renting Hadoop by the hour, the same forces arrived earlier and harder:
+the hyperscalers sold the identical open-source engines at near cost
+(\cref{sec:pennies}), leaving a thin software fee as the only margin
+--- and only Treasure Data, which stopped selling infrastructure
+altogether, escaped with a large exit.

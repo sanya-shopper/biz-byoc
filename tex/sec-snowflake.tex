@@ -1,0 +1,42 @@
+\section{Snowflake: the counterexample}\label{sec:snowflake}
+
+Every argument for BYOC has to survive contact with Snowflake, the
+most valuable analytics company ever built --- constructed on the
+explicit refusal to run in anyone else's account.
+
+Snowflake was founded in 2012 by Benoit Dageville and Thierry Cruanes,
+two Oracle data-warehouse architects, and Marcin Zukowski, co-founder
+of Vectorwise, incubated inside Sutter Hill Ventures with Mike Speiser
+as stealth-era CEO. It came out of stealth in October 2014 under CEO
+Bob Muglia with a \$26M round led by
+Redpoint~\autocite{snowflake-tc2014}. The founders' SIGMOD 2016 paper
+states the design creed: a multi-tenant, pay-as-you-go service where
+``users need not buy machines, hire database administrators, or
+install software\ldots{} no tuning knobs, no physical design, no
+storage grooming''~\autocite{snowflake-sigmod2016}. There is no
+customer-VPC deployment; even the top-priced Virtual Private Snowflake
+tier is a dedicated environment that Snowflake itself hosts. Dageville
+was still unrepentant in 2021: ``I don't see any reason for us to go
+on-premises\ldots{} we might miss a small percentage of the workloads
+that will stay on-premises, and that's
+OK''~\autocite{snowflake-dageville2021}.
+
+Pricing looks usage-based --- credits burned per second, with each
+warehouse size doubling the burn rate~\autocite{snowflake-credits} ---
+but the commercial reality is committed spend. The IPO prospectus
+discloses that a ``substantial majority'' of revenue came from
+\emph{capacity arrangements}: pre-purchased consumption, typically
+billed annually in advance~\autocite{snowflake-s1}. By fiscal 2024,
+true on-demand was roughly 2--3\% of revenue and the average capacity
+contract ran about 2.6 years~\autocite{snowflake-10k2024}. The
+usage meter set the \emph{rate}; the contract set the \emph{relationship}.
+
+The outcome speaks for itself: the September 2020 IPO priced at \$120,
+closed its first day at \$253.93 --- the largest software IPO to that
+date, raising about \$3.4B at a first-day valuation above
+\$70B~\autocite{snowflake-ipo2020} --- and the business reached
+\$4.47B in product revenue with 125\% net revenue retention by fiscal
+2026~\autocite{snowflake-fy2026}. For a decade, ``managed beats BYOC''
+was simply what winning looked like. The interesting question, taken
+up in \cref{sec:renaissance}, is why a new cohort of founders decided
+the pendulum had swung too far.

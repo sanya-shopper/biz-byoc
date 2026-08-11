@@ -1,0 +1,57 @@
+\section{Databricks: BYOC at scale --- and the retreat from it}
+\label{sec:databricks}
+
+If Qubole proved BYOC could work technically, Databricks proved it
+could work commercially --- and then, at the peak of its success,
+began walking away from it.
+
+Databricks was founded in 2013 by the seven Berkeley AMPLab
+researchers who created Apache Spark --- Ali Ghodsi, Matei Zaharia,
+Ion Stoica, Reynold Xin, Patrick Wendell, Andy Konwinski, and Arsalan
+Tavakoli-Shiraji. The funding story is Silicon Valley legend: the
+founders asked Andreessen Horowitz for a \$200{,}000 seed check, and
+Ben Horowitz answered with a \$10M-led Series~A of
+\$14M~\autocite{databricks-fortune2023}. The architecture was exactly
+the BYOC split of \cref{fig:byoc-arch}, and remains documented as
+such: a Databricks-run control plane, with the ``classic compute
+plane'' --- the clusters doing the actual work --- provisioned
+\emph{in the customer's own AWS, Azure, or GCP
+account}~\autocite{databricks-arch}.
+
+Pricing is denominated in DBUs (Databricks Units), metered per second
+at literal cents per unit --- roughly \$0.15/DBU for jobs compute,
+\$0.55 for interactive all-purpose compute, \$0.70 for serverless
+SQL, varying by cloud and tier~\autocite{databricks-dbu-pricing}. As
+with Qubole, the customer pays the cloud provider separately for the
+machines; the DBU is the software margin on top. Unlike Qubole,
+Databricks attached that margin to an engine enterprises could not
+easily get elsewhere, and wrapped it in committed multi-year contracts
+(\cref{sec:pricing}).
+
+The growth curve has few equals in enterprise software: a \$400M
+Series~F at \$6.2B in 2019 (about \$200M run-rate, customers
+including Shell, HP, Comcast, and
+Expedia)~\autocite{databricks-seriesf2019}; \$1B at \$28B in early
+2021 with \$425M ARR~\autocite{databricks-seriesg2021}; a \$10B
+Series~J at \$62B in December 2024 as revenue run-rate crossed
+\$3B~\autocite{databricks-seriesj2024}; and by mid-2026, \$6.9B
+annualized revenue growing over
+80\%~\autocite{databricks-rev2026} and a strategic round at a \$188B
+valuation~\autocite{databricks-2026round}. Named customers ---
+Shell, HSBC, Regeneron, Comcast, AT\&T --- are exactly the profile the
+first wave courted, now paying eight figures instead of pennies.
+
+The revealing turn is architectural. In August 2021 Databricks
+announced Serverless SQL and said the quiet part in its own blog:
+computation that ``previously happened\ldots{} in your AWS account''
+would now run on a warm fleet \emph{in Databricks'
+account}~\autocite{databricks-serverless2021}. Serverless compute for
+notebooks, workflows, and pipelines followed to general availability
+in 2024, justified by faster startup, automatic scaling, and billing
+``only for work done instead of time spent acquiring and initializing
+instances''~\autocite{databricks-serverless-ga2024}. The company that
+carried BYOC to a \$100B+ valuation concluded that the next decade of
+margin and user experience lay in operating the compute itself ---
+just as Snowflake (\cref{sec:snowflake}) had bet from day one, and
+just as a new generation of startups (\cref{sec:renaissance}) was
+betting the opposite.
