@@ -7,7 +7,9 @@ compute-unit): who founded and funded them, who their customers were,
 what happened to them, and why the pricing and deployment models evolved
 the way they did.
 
-The deliverable is `byoc.pdf`, built from `byoc.tex`.
+The main deliverable is `byoc.pdf` (built from `byoc.tex`);
+`byoc-brief.pdf` is a condensed two-page companion: the company table
+plus the market circumstances that forced the pivots.
 
 ## Build
 
@@ -18,6 +20,7 @@ The deliverable is `byoc.pdf`, built from `byoc.tex`.
 ## Layout
 
     byoc.tex, byoc.bib   document source and bibliography
+    byoc-brief.tex       the two-page condensed companion
     refs/                local copies of referenced works (see B-rules)
     tests/               build and citation-integrity tests
     NOTES.md             running decisions, open questions, session log

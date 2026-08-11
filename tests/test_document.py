@@ -97,5 +97,37 @@ class TestDocumentBuild(unittest.TestCase):
                              % sorted(keys - cited))
 
 
+@unittest.skipUnless(HAVE_LATEX, "LaTeX toolchain not available")
+class TestBriefBuild(unittest.TestCase):
+    """byoc-brief.pdf: the condensed two-page companion."""
+
+    @classmethod
+    def setUpClass(cls):
+        subprocess.run(
+            ["latexmk", "-pdf", "-interaction=nonstopmode",
+             "-halt-on-error", "byoc-brief.tex"],
+            cwd=ROOT, check=True, capture_output=True)
+        cls.pdf = os.path.join(ROOT, "byoc-brief.pdf")
+        cls.text = subprocess.run(
+            ["pdftotext", cls.pdf, "-"], cwd=ROOT, capture_output=True,
+            text=True).stdout
+
+    def test_brief_is_two_pages(self):
+        info = subprocess.run(["pdfinfo", self.pdf], capture_output=True,
+                              text=True).stdout
+        m = re.search(r"Pages:\s+(\d+)", info)
+        self.assertIsNotNone(m)
+        self.assertLessEqual(int(m.group(1)), 2,
+                             "the brief must stay within two pages")
+
+    def test_brief_has_no_unresolved_refs(self):
+        self.assertNotIn("??", self.text)
+
+    def test_brief_mentions_all_table_companies(self):
+        for name in ["Qubole", "Databricks", "Snowflake", "WarpStream",
+                     "MotherDuck", "Dremio", "ChaosSearch", "Varada"]:
+            self.assertIn(name, self.text)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,158 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{linknavy}{HTML}{1A4E8A}
+\usepackage[colorlinks=true, linkcolor=linknavy, urlcolor=linknavy]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{\vspace{-1.4em}\bfseries BYOC Analytics in Brief\\[2pt]
+  \large Twenty years of compute-in-your-cloud-account startups:
+  where each began, where each ended up}
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\textbf{The model.} ``Bring your own cloud'' (BYOC) vendors operate a
+hosted control plane while the compute runs in the customer's own
+cloud account, metered in small units --- the ``pennies per query''
+era's signature. This brief condenses the full report
+(\texttt{byoc.pdf}, where every fact below is cited); a dash marks
+facts that could not be verified.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{2.5cm}p{6.1cm}p{6.9cm}@{}}
+  \toprule
+  Company (founded) & Model at the start & Where it ended up \\
+  \midrule
+  Treasure Data (2011) & hosted multi-tenant warehouse; flat
+  \$1{,}500/mo & pivoted from infrastructure to customer-data-platform
+  application; Arm $\sim$\$600M (2018), spun out 2021, independent;
+  dropped the usage meter entirely (``No Compute,'' 2025) \\
+  Qubole (2011) & strict BYOC --- clusters in the customer's account;
+  \$0.14--0.24 per compute-unit-hour & sold to private-equity rollup
+  Idera (2020) at roughly capital raised \\
+  Altiscale (2012) & vendor-owned data centers; \$2{,}500/mo plans &
+  SAP, $\sim$\$125M (2016); service later retired \\
+  Snowplow (2012) & BYOC before the name (``private SaaS'' pipeline in
+  the customer's cloud); subscription & independent; core relicensed
+  source-available (2024) to protect the managed business \\
+  Snowflake (2012) & the anti-BYOC: hosted multi-tenant; credits per
+  second & IPO 2020; 97\%+ of revenue now flows through multi-year
+  capacity contracts; \$4.5B product revenue FY2026 \\
+  Databricks (2013) & classic BYOC --- Spark clusters in the
+  customer's account; cents per DBU & moved compute into its own
+  account (serverless, 2021--) while keeping the DBU meter inside
+  multi-year commitments; \$188B valuation round (2026) \\
+  Cazena (2014) & single-tenant VPCs run by the vendor (``private
+  SaaS''); bundled subscription & Cloudera tuck-in (2021) \\
+  Imply (2015) & hosted service plus BYOC ``Hybrid'' (Druid);
+  consumption & independent; \$1.1B valuation (2022) \\
+  Rockset (2016) & hosted multi-tenant; per-minute consumption &
+  OpenAI (2024) for the technology; service shut down on $\sim$90
+  days' notice \\
+  Starburst (2017) & self-managed Trino, then managed clusters in the
+  customer's VPC (Galaxy, 2021); hourly & migrated to credits and
+  enterprise contracts; independent; \$100M+ ARR (2025) \\
+  Dremio (---) & BYOC --- execution engines in the customer's VPC;
+  consumption & SAP agreed to acquire, May 2026 --- SAP's second
+  purchase in this history \\
+  Varada (---) & Trino query-acceleration via indexing & Starburst
+  (2022); technology absorbed into the acquirer's engine \\
+  Firebolt ($\sim$2019) & vendor-hosted SaaS; engine node-hours &
+  repriced into credit tiers on S--XL engine sizes mirroring
+  Snowflake's warehouses; layoffs 2022, 2023, 2026; repositioned
+  toward AI \\
+  StarTree (2019) & SaaS plus a first-class named BYOC tier (Pinot);
+  capacity tiers & independent \\
+  Redpanda (2019) & SaaS plus BYOC (Kafka-compatible); cluster plus
+  usage & independent; \$1B valuation (2025) \\
+  Ahana (2020) & strict BYOC --- Presto in the customer's account;
+  \$0.25 per credit-hour & IBM (2023), for the team and open-source
+  position \\
+  ClickHouse Inc.\ (2021) & hosted, usage-priced cloud & added a named
+  BYOC product (GA 2025); $\sim$\$15B valuation (2026), on an IPO
+  path \\
+  MotherDuck (2022) & hosted small-data serverless; per-second, later
+  per-query (Pulse) & independent; the only literal per-query price
+  sheet in the cohort \\
+  WarpStream (2023) & ``BYOC-native'' streaming on the customer's S3;
+  per GiB written/stored & Confluent (2024, $\leq$\$220M); continues
+  as the acquirer's BYOC product line \\
+  ChaosSearch (---) & bring-your-own-\emph{storage}: index in the
+  customer's S3, compute vendor-side & sells ingest volume plus flat
+  tenant fees on prepaid annual contracts; independent \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The circumstances outside the table.} Six market forces did
+most of the work of forcing or favoring these pivots.
+
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, parsep=0pt]
+\item \textbf{The hyperscaler price umbrella never existed.} Per-query
+  analytics pricing was defined by Google (BigQuery, \$35/TB at 2012
+  GA, cut 85\% to \$5/TB in 2014) and matched by Amazon (Athena,
+  2016). Those were prices chosen by companies that own their
+  infrastructure, not cost floors discovered by a market --- so
+  startups selling a thin metered fee over the same open-source
+  engines (Hive, Spark, Presto) competed against near-cost native
+  services. This squeezed the first BYOC wave before it could
+  compound.
+\item \textbf{The platform shifted underneath Hadoop.} Object storage
+  displaced HDFS, Kubernetes displaced YARN, and the
+  Cloudera--Hortonworks merger (announced at \$5.2B in 2018, worth
+  $\sim$\$3B at closing) marked the end of the ecosystem the first
+  wave was built to operate. Its startups sold or folded around that
+  collapse.
+\item \textbf{The usage-pricing boom, then the predictability
+  backlash.} Snowflake's 158\% net revenue retention made consumption
+  pricing the industry aspiration (2020--2021); then buyers revolted
+  against variable micro-invoicing. The reaction is visible in the
+  products themselves --- Athena's cost-cap workgroups, BigQuery's
+  committed Editions plus a 25\% on-demand price rise, the FinOps
+  discipline, and enterprise procurement's insistence on multi-year
+  committed contracts. Every survivor kept the meter only as the
+  internal unit of a commitment.
+\item \textbf{Serverless fleet economics.} Instant answers require a
+  warm fleet someone pays to keep idle. Multi-tenant operators can
+  amortize that fleet across customers; single-tenant BYOC vendors
+  cannot --- which is why Databricks, at peak success, moved compute
+  \emph{out} of customer accounts into its own (2021 onward), and why
+  cold-start latency plus heavy-query/light-query adverse selection
+  killed literal per-query pricing everywhere but the very small end
+  (MotherDuck).
+\item \textbf{Cloud-bill arithmetic and data sovereignty favored the
+  reverse move.} AWS's \$0.01/GB-each-way inter-zone fees make
+  replication-heavy systems 5--10x cheaper when rebuilt on object
+  storage in the customer's account (WarpStream's founding argument),
+  and 100+ data-residency laws plus AI-era caution made regulated
+  buyers refuse to ship raw data to vendors at all. Hence the
+  2023--2026 BYOC renaissance (WarpStream, Redpanda, ClickHouse BYOC,
+  StarTree) --- validated when the chief skeptic's employer,
+  Confluent, bought WarpStream.
+\item \textbf{The AI capital wave chose the exits.} Post-2023, money
+  and outcomes ran through AI: ClickHouse rose with AI-industry
+  customers, OpenAI bought Rockset for retrieval technology and shut
+  the service, SAP bought Dremio ``to power agentic AI,'' and
+  Databricks reached a \$188B valuation. The last acquirers of the
+  pennies-per-query generation were not analytics companies at all.
+\end{enumerate}
+
+\vspace{2pt}
+{\footnotesize This brief accompanies \texttt{byoc.pdf} in the same
+repository, which carries the full narrative, figures, and a
+114-entry bibliography with archived local copies of sources.}
+
+\end{document}

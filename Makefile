@@ -6,9 +6,14 @@
 
 PY ?= python3
 
-all: pdf
+all: pdf brief
 
 pdf: byoc.pdf
+
+brief: byoc-brief.pdf
+
+byoc-brief.pdf: byoc-brief.tex
+	latexmk -pdf -interaction=nonstopmode -halt-on-error byoc-brief.tex
 
 byoc.pdf: byoc.tex byoc.bib
 	latexmk -pdf -interaction=nonstopmode -halt-on-error byoc.tex
@@ -18,5 +23,6 @@ test:
 
 clean:
 	latexmk -C byoc.tex 2>/dev/null || true
+	latexmk -C byoc-brief.tex 2>/dev/null || true
 
-.PHONY: all pdf test clean
+.PHONY: all pdf brief test clean
