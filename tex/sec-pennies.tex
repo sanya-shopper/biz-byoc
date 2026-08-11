@@ -1,19 +1,34 @@
 \section{Where pennies per query came from}\label{sec:pennies}
 
-The pennies-per-query idea has a precise origin: Google's internal
-Dremel system, described in a 2010 VLDB paper as an interactive SQL
-engine over web-scale datasets~\autocite{dremel2010, dremel2020}.
-Google exposed Dremel commercially as BigQuery, and at general
-availability in May 2012 introduced something genuinely new in the
-market: analytics billed \emph{per query}, metered by bytes scanned ---
-\$0.035 per GB with the first 100\,GB each month
-free~\autocite{bigquery-ga2012}. In March 2014 Google cut that price by
-85\%, to half a cent per gigabyte --- the canonical \$5 per terabyte
---- making a query over a few gigabytes literally a matter of
+Metered pricing for computation is much older than the cloud, and it
+is worth being precise about what was and was not new. The
+time-sharing bureaus of the 1960s already charged customers ``for
+hours of connect time, a charge for seconds of CPU time, and a charge
+for kilobyte-months of disk storage''~\autocite{timesharing-wp}, and
+within the cloud itself, Amazon's SimpleDB had been billing individual
+database requests since December 2007, charging each \texttt{SELECT},
+\texttt{GET}, or \texttt{PUT} by the machine capacity it consumed,
+normalized to ``a circa 2007 1.7\,GHz Xeon
+processor''~\autocite{simpledb2007, simpledb-pricing}.
+
+What \emph{was} new was the meter Google chose when it turned its
+internal Dremel system --- an interactive SQL engine over web-scale
+datasets, described in a 2010 VLDB paper~\autocite{dremel2010,
+dremel2020} --- into BigQuery. At general availability in May 2012,
+BigQuery priced an analytics query by the \emph{bytes it scanned}:
+\$0.035 per GB, with the first 100\,GB each month
+free~\autocite{bigquery-ga2012}. Not per query as such, and not per
+provisioned instance-hour --- no cluster existed for the customer to
+provision --- but a price attached to each query's appetite for data.
+In March 2014 Google cut that price by 85\%, to half a cent per
+gigabyte --- the canonical \$5 per terabyte --- making a query over a
+few gigabytes literally a matter of
 pennies~\autocite{bigquery-2014cut}. Google's pricing argument was that
 bytes processed are ``a predictable, easy to understand price proxy,''
 and that customers should pay for jobs run rather than for deployed
-resources~\autocite{bigquery-tereshko2016}.
+resources~\autocite{bigquery-tereshko2016}. ``Pennies per query'' was
+never an official price sheet --- it is the arithmetic that buyers did
+themselves, and the shorthand this document inherits.
 
 Amazon validated the model in November 2016 with Athena, a serverless
 SQL service over data in S3, priced at exactly BigQuery's \$5/TB

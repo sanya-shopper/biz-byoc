@@ -12,6 +12,15 @@ the top within each section.
 
 ## Decisions
 
+- 2026-08-11 (user correction): The document no longer claims Google
+  "introduced something genuinely new: analytics billed per query."
+  Metered computing predates the cloud (1960s time-sharing bureaus
+  billed per CPU-second; Amazon SimpleDB billed per database request
+  from December 2007). What was novel in BigQuery's May 2012 GA was the
+  specific meter — dollars per byte scanned, with nothing provisioned —
+  and "pennies per query" is buyer arithmetic, not an official price
+  sheet. Section 2 rewritten with three new sourced precedents
+  (timesharing-wp, simpledb2007, simpledb-pricing).
 - 2026-08-11: Document structure: 9 sections in three acts (origins of
   per-query pricing; Hadoop wave; Databricks/Snowflake poles; SQL-engine
   wave; BYOC renaissance; pricing pendulum; patterns), 4 figures (BYOC
