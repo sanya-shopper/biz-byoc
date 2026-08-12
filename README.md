@@ -21,6 +21,7 @@ plus the market circumstances that forced the pivots.
 
     byoc.tex, byoc.bib   document source and bibliography
     byoc-brief.tex       the two-page condensed companion
-    refs/                local copies of referenced works (see B-rules)
+    ../refs/byoc/        local copies of referenced works (sibling refs
+                         tree, local use only -- see B-rules)
     tests/               build and citation-integrity tests
     NOTES.md             running decisions, open questions, session log
