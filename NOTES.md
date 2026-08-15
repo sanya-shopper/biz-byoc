@@ -121,7 +121,7 @@ the top within each section.
 - Defined the project, scaffolded build/tests, initialized git repo.
 
 - 2026-08-12: reference PDFs (and the SEC pricing xlsx) relocated to
-  the sibling `../refs/byoc/` tree per the updated projects-wide
+  the sibling `../refs/biz-byoc/` tree per the updated projects-wide
   B-rules (local use only; keeps the repo publishable without
   redistributing copyrighted works). Bib paths, tests, and README
   updated; refs/ purged from git history with filter-repo.
