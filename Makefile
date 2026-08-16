@@ -11,7 +11,7 @@
 
 PY ?= python3
 BUILD_TARGET_PREFIX ?= /Users/thv/Claude/Projects
-OUT := $(BUILD_TARGET_PREFIX)/buildoutput/biz-byoc
+OUT := $(BUILD_TARGET_PREFIX)/_buildoutput/biz-byoc
 
 LATEXMK = latexmk -pdf -interaction=nonstopmode -halt-on-error -output-directory=$(OUT)
 
