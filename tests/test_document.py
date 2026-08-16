@@ -120,7 +120,7 @@ class TestBriefBuild(unittest.TestCase):
         self.assertLessEqual(int(m.group(1)), 2,
                              "the brief must stay within two pages")
 
-    def test_brief_has_no_unresolved_refs(self):
+    def test_brief_has_no_unresolvedrefs(self):
         self.assertNotIn("??", self.text)
 
     def test_brief_mentions_all_table_companies(self):
