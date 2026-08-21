@@ -9,3 +9,4 @@
 *.fdb_latexmk
 *.run.xml
 __pycache__/
+*.bbl-SAVE-ERROR
