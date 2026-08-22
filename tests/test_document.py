@@ -11,8 +11,11 @@ import subprocess
 import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(
+    os.environ.get("BUILD_TARGET_PREFIX", "/Users/thv/Claude/Projects"),
+    "_buildoutput", "biz-byoc")
 PDF = os.path.join(ROOT, "byoc.pdf")
-LOG = os.path.join(ROOT, "byoc.log")
+LOG = os.path.join(OUT, "byoc.log")
 BIB = os.path.join(ROOT, "byoc.bib")
 
 HAVE_LATEX = shutil.which("latexmk") and shutil.which("biber") \
@@ -20,9 +23,11 @@ HAVE_LATEX = shutil.which("latexmk") and shutil.which("biber") \
 
 
 def build():
-    subprocess.run(
-        ["latexmk", "-pdf", "-interaction=nonstopmode", "byoc.tex"],
-        cwd=ROOT, check=True, capture_output=True)
+    # -B forces the rebuild so OUT/byoc.log exists even when the
+    # checked-in pdf is newer than the sources (T2: intermediates go
+    # to _buildoutput/, the pdf is copied back by the Makefile).
+    subprocess.run(["make", "-B", "pdf"],
+                   cwd=ROOT, check=True, capture_output=True)
 
 
 @unittest.skipUnless(HAVE_LATEX, "LaTeX toolchain not available")
@@ -108,10 +113,8 @@ class TestBriefBuild(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        subprocess.run(
-            ["latexmk", "-pdf", "-interaction=nonstopmode",
-             "-halt-on-error", "byoc-brief.tex"],
-            cwd=ROOT, check=True, capture_output=True)
+        subprocess.run(["make", "-B", "brief"],
+                       cwd=ROOT, check=True, capture_output=True)
         cls.pdf = os.path.join(ROOT, "byoc-brief.pdf")
         cls.text = subprocess.run(
             ["pdftotext", cls.pdf, "-"], cwd=ROOT, capture_output=True,
