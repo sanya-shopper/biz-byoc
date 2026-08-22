@@ -1,6 +1,6 @@
 #!/bin/sh
-# fetch_ref.sh <url> <refs/name.pdf> "<title>"
-# Pull a web reference and archive it as a clean text-only PDF in refs/
+# fetch_ref.sh <url> <../_refs/biz-byoc/name.pdf> "<title>"
+# Pull a web reference and archive it as a clean text-only PDF in ../_refs/biz-byoc/
 # (protocol B1/B1.5). If the URL is already a PDF, save it verbatim.
 # Images and scripts are dropped: only readable text is kept, with a
 # provenance header (URL + retrieval date). Exit nonzero on failure so

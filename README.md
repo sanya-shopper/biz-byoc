@@ -13,15 +13,17 @@ plus the market circumstances that forced the pivots.
 
 ## Build
 
-    make          # build byoc.pdf
+    make          # build byoc.pdf and byoc-brief.pdf
     make test     # build + document-integrity checks (needs TeX Live,
                   # biber, poppler's pdftotext, Python 3)
 
 ## Layout
 
     byoc.tex, byoc.bib   document source and bibliography
+    tex/                 section files and the roster table
     byoc-brief.tex       the two-page condensed companion
-    ../refs/biz-byoc/        local copies of referenced works (sibling refs
+    ../_refs/biz-byoc/   local copies of referenced works (sibling refs
                          tree, local use only -- see B-rules)
+    tools/               reference-fetching scripts and refs.tsv manifest
     tests/               build and citation-integrity tests
     NOTES.md             running decisions, open questions, session log

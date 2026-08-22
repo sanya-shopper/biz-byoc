@@ -107,6 +107,21 @@ the top within each section.
 
 ## Session log
 
+### 2026-08-22
+
+- Excellence pass: the refs → _refs top-level rename never actually
+  landed in this repo's text files (commit 7a69cfc's message described
+  it, but its diff only touched the pdfs and mangled a test name).
+  byoc.bib's 118 "Local copy:" paths, README's layout, the tests'
+  assertions, and tools/fetch_{ref,all}.sh now point at the real
+  sibling tree ../_refs/biz-byoc/ (verified: all 118 claimed files
+  exist there). The on-disk existence test had a second bug — its
+  regex looked for ../refs/byoc/ (the pre-rename repo name), matched
+  nothing, and passed vacuously; it now matches the real paths and
+  fails if it finds none. Tests also build via make into
+  _buildoutput/ instead of dropping intermediates in the repo tree.
+  byoc.pdf rebuilt (13/13 tests green).
+
 ### 2026-08-11
 
 - Wrote all nine sections, four figures, roster table; built byoc.pdf

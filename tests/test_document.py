@@ -63,15 +63,20 @@ class TestDocumentBuild(unittest.TestCase):
 
     def test_local_copy_provenance_recorded(self):
         # protocol B2: local copies noted with a path; absences stated
-        self.assertIn("Local copy: ../refs/biz-byoc/", self.text)
+        self.assertIn("Local copy: ../_refs/biz-byoc/", self.text)
 
     def test_local_copies_exist_on_disk(self):
-        # every "Local copy: refs/<file>" claim in the bib must be real
+        # every "Local copy: ../_refs/<file>" claim in the bib must be
+        # real (the bib escapes the underscore for LaTeX: \_refs)
         bib = open(BIB).read()
-        for path in re.findall(r"Local copy: (\.\./refs/byoc/[\w.\-]+)", bib):
+        paths = re.findall(
+            r"Local copy: (\.\./\\_refs/biz-byoc/[\w.\-]+)", bib)
+        self.assertTrue(paths, "no local-copy claims found in byoc.bib")
+        for path in paths:
+            real = path.replace("\\_", "_")
             self.assertTrue(
-                os.path.exists(os.path.join(ROOT, path)),
-                "%s claimed in byoc.bib but missing on disk" % path)
+                os.path.exists(os.path.join(ROOT, real)),
+                "%s claimed in byoc.bib but missing on disk" % real)
 
     @staticmethod
     def all_tex():
